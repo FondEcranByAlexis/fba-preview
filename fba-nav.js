@@ -9,10 +9,10 @@ const sections=[
 {title:'Secours et interventions',links:[['Pompiers',null],['Véhicules de secours',null],['Hélicoptères de secours',null]]},
 {title:'Automobile',links:[['Voitures de sport',null],['Voitures de légende',null]]},
 {title:'Trains',links:[['Trains à grande vitesse',null],['Locomotives',null]]},
-['Éditions limitées','editions-limitees.html'],
-['Boutique générale','boutique.html'],
-['Mon panier','panier.html'],
-['FBA Club (projet)','fba-club.html']]},
+
+
+
+['Boutique (en préparation)',null]]},
 {title:'Téléchargements gratuits',links:[['Tous les fonds gratuits','fba-gratuit.html'],{title:'FBA Stars',links:[['Les 50 personnalités','fba-stars.html'],['Tate McRae — Biographie','fba-stars-tate-mcrae.html'],['Sabrina Carpenter — Biographie','fba-stars-sabrina-carpenter.html'],['Jenna Ortega — Biographie','fba-stars-jenna-ortega.html'],['Emma Myers — Biographie','fba-stars-emma-myers.html']]}]},
 {title:'FBA Games',links:[['Studio FBA Games (en préparation)',null],['Business Empire Simulator (en préparation)',null]]},
 {title:'Nos univers',links:[['Métiers','metiers.html'],['Studio','fba-studio.html'],['Secours','fba-secours.html'],['Forces de l’ordre','fba-force-ordre.html'],['BTP','fba-btp.html'],['Défense','fba-defense.html'],['Métiers insolites','metiers-insolites.html'],['Reportage','fba-reportage.html'],['Productions','fba-productions.html']]}
