@@ -14,7 +14,7 @@ const sections=[
 
 ['Boutique (en préparation)',null]]},
 {title:'Téléchargements gratuits',links:[['Tous les fonds gratuits','fba-gratuit.html'],['Calendrier de l’Avent 2026','fba-avent-2026.html'],{title:'FBA Stars',links:[['Les 50 personnalités','fba-stars.html'],['Tate McRae — Biographie','fba-stars-tate-mcrae.html'],['Sabrina Carpenter — Biographie','fba-stars-sabrina-carpenter.html'],['Jenna Ortega — Biographie','fba-stars-jenna-ortega.html'],['Emma Myers — Biographie','fba-stars-emma-myers.html']]}]},
-{title:'Projets et nouveaux formats',links:[['FBA Games','index.html#games'],['FBA Quiz','index.html#quiz'],['FBA Animals','index.html#animals'],['FBA Club (projet futur)','index.html#club']]},
+{title:'Projets et nouveaux formats',links:[['FBA Games','fba-games.html'],['FBA Quiz','fba-quiz.html'],['FBA Animals','fba-animals.html'],['FBA Club (projet futur)','fba-club.html']]},
 {title:'Nos univers',links:[['Métiers','metiers.html'],['Studio','fba-studio.html'],['Secours','fba-secours.html'],['Forces de l’ordre','fba-force-ordre.html'],['BTP','fba-btp.html'],['Défense','fba-defense.html'],['Métiers insolites','metiers-insolites.html'],['Reportage','fba-reportage.html'],['Productions','fba-productions.html']]}
 ];
 const header=document.querySelector('header');if(!header)return;
