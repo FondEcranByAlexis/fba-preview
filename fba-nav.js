@@ -8,11 +8,7 @@ const sections=[
 {title:'Aviation',links:[['Avions de chasse',null],['Avions civils',null],['Hélicoptères',null]]},
 {title:'Secours et interventions',links:[['Pompiers',null],['Véhicules de secours',null],['Hélicoptères de secours',null]]},
 {title:'Automobile',links:[['Voitures de sport',null],['Voitures de légende',null]]},
-{title:'Trains',links:[['Trains à grande vitesse',null],['Locomotives',null]]},
-
-
-
-['Boutique (en préparation)',null]]},
+{title:'Trains',links:[['Trains à grande vitesse',null],['Locomotives',null]]}]},
 {title:'Téléchargements gratuits',links:[['Tous les fonds gratuits','fba-gratuit.html'],['Calendrier de l’Avent 2026','fba-avent-2026.html'],{title:'FBA Stars',links:[['Les 50 personnalités','fba-stars.html'],['Tate McRae — Biographie','fba-stars-tate-mcrae.html'],['Sabrina Carpenter — Biographie','fba-stars-sabrina-carpenter.html'],['Jenna Ortega — Biographie','fba-stars-jenna-ortega.html'],['Emma Myers — Biographie','fba-stars-emma-myers.html']]}]},
 {title:'Projets et nouveaux formats',links:[['FBA Games','fba-games.html'],['FBA Quiz','fba-quiz.html'],['FBA Animals','fba-animals.html'],['FBA Club (projet futur)','fba-club.html']]},
 {title:'Nos univers',links:[['Métiers','metiers.html'],['Studio','fba-studio.html'],['Secours','fba-secours.html'],['Forces de l’ordre','fba-force-ordre.html'],['BTP','fba-btp.html'],['Défense','fba-defense.html'],['Métiers insolites','metiers-insolites.html'],['Reportage','fba-reportage.html'],['Productions','fba-productions.html']]}
@@ -54,4 +50,17 @@ const settings=document.createElement('button');settings.type='button';settings.
 panel.addEventListener('click',e=>{const b=e.target.closest('[data-choice]');if(!b)return;const previous=choice;choice=b.dataset.choice;try{localStorage.setItem(key,JSON.stringify({value:choice,at:Date.now()}));}catch{}panel.hidden=true;if(choice==='yes')start();else if(previous==='yes'&&loaded){location.reload();}});
 document.addEventListener('click',e=>{if(choice!=='yes'||typeof window.umami?.track!=='function')return;const el=e.target.closest('a,button');if(!el||el.closest('.fba-consent')||el===settings)return;if(el.id==='demo-toggle')return;if(el.matches('[data-day]')){if(!el.disabled&&document.getElementById('demo-toggle')?.getAttribute('aria-pressed')!=='true')window.umami.track('avent-ouverture',{jour:Number(el.dataset.day)});return;}if(el.hasAttribute('download')){window.umami.track('telechargement',{fichier:(el.getAttribute('href')||'').split('/').pop().split('?')[0]});return;}if(el.tagName==='A'){const href=el.getAttribute('href')||'';if(/^(mailto:|tel:)/i.test(href))return;try{const u=new URL(href,location.href);window.umami.track('clic-lien',{destination:u.origin===location.origin?u.pathname:u.hostname});}catch{}}},true);
 start();
+})();
+
+/* FBA — mode public sans commerce. Les anciennes pages sont conservées en sauvegarde. */
+(()=>{'use strict';
+const free=/\/(?:fba-gratuit|fba-avent-2026)\.html$/.test(location.pathname);
+const commercialPath=/(?:^|\/)(?:boutique|panier|commande|paiement|editions-limitees)\.html(?:[?#]|$)/i;
+const commercialLabel=/^(?:acheter|ajouter au panier|voir le panier|ouvrir le panier|mon panier|retour à la boutique|découvrir la boutique|boutique|passer commande|payer)(?:\b|$)/i;
+function blocked(el){const href=el.getAttribute('href')||'',label=(el.textContent||'').trim().replace(/^←\s*/,'');return commercialPath.test(href)||/payhip\.com/i.test(href)||commercialLabel.test(label)||el.matches('[data-fba-add],[data-fba-cart-open]')||(!free&&(el.hasAttribute('download')||/^télécharger(?:\s|$)/i.test(label)));}
+const style=document.createElement('style');style.textContent='[data-fba-add],[data-fba-cart-open],.fba-cart-drawer,.fba-cart-overlay,.fba-cart-panel,.fba-cart-button,.fba-cart-toggle,.fba-add-to-cart,.product-price,.fba-cart-price{display:none!important}';document.head.append(style);
+function clean(){document.querySelectorAll('a[href],button,[role="button"],[download]').forEach(el=>{if(blocked(el)){el.hidden=true;el.style.setProperty('display','none','important');}});
+const walk=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=walk.nextNode()){if(n.parentElement.closest('script,style,textarea,code'))continue;let t=n.nodeValue;t=t.replace(/La boutique est actuellement\s+en préparation\./gi,'').replace(/Les prix, l'achat et les téléchargements HD ne sont pas activés\./gi,'Ces visuels sont proposés en consultation uniquement.').replace(/Les achats seront activés après validation des créations et du paiement sécurisé\./gi,'').replace(/La vente et le téléchargement HD ne sont pas ouverts\./gi,'').replace(/Aucun achat, paiement ni téléchargement HD n'est activé sur cette fiche\./gi,'Ces visuels sont proposés en consultation uniquement.').replace(/ et produits commerciaux seront ajoutés après vérification\./gi,' seront ajoutés après vérification.').replace(/Chaque création peut être ajoutée au panier FBA à 1,99 €\./gi,'').replace(/Le panier fonctionne en démonstration uniquement[^.]*\./gi,'').replace(/sans panier, sans paiement et sans inscription/gi,'sans inscription').replace(/sans inscription ni paiement/gi,'sans inscription');if(t!==n.nodeValue)n.nodeValue=t;}}
+document.addEventListener('click',e=>{const el=e.target.closest('a,button,[role="button"]');if(el&&blocked(el)){e.preventDefault();e.stopImmediatePropagation();}},true);
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',clean,{once:true});else clean();
 })();
