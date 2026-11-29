@@ -64,3 +64,14 @@ const walk=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;w
 document.addEventListener('click',e=>{const el=e.target.closest('a,button,[role="button"]');if(el&&blocked(el)){e.preventDefault();e.stopImmediatePropagation();}},true);
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',clean,{once:true});else clean();
 })();
+
+/* Identité publique officielle : conserver les chemins techniques et les classes CSS. */
+(()=>{'use strict';
+function official(){
+ const clean=t=>t.replace(/\bFICHE PREVIEW DISPONIBLE\b/gi,'DÉCOUVRIR LES CRÉATIONS').replace(/\bFiche Preview en cours d['’]enrichissement\b/gi,'Collection FBA en cours d’enrichissement').replace(/\bPrésentation Preview\b/gi,'Présentation FBA').replace(/\bFBA Preview\b/gi,'FBA').replace(/\bversion Preview\b/gi,'site officiel').replace(/\bPreview\b/gi,'Aperçu');
+ document.title=clean(document.title);
+ const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(n.parentElement.closest('script,style,code,textarea'))continue;const t=clean(n.nodeValue);if(t!==n.nodeValue)n.nodeValue=t;}
+ for(const el of document.querySelectorAll('[title],[aria-label],[alt],meta[name="description"]'))for(const attr of ['title','aria-label','alt','content'])if(el.hasAttribute(attr)){const v=el.getAttribute(attr);if(!/https?:|fba-preview\//i.test(v))el.setAttribute(attr,clean(v));}
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',official,{once:true});else official();
+})();
