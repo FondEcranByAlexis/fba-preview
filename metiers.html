@@ -281,6 +281,21 @@ footer a { color: var(--red); }
   .details { grid-template-columns: 1fr; }
   section { padding: 55px 18px; }
 }
+
+/* Desktop layout aligned with FBA Studio; existing mobile layout retained. */
+@media (min-width: 801px) {
+  main > section {
+    max-width: none;
+    padding-left: 7%;
+    padding-right: 7%;
+  }
+  .intro-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .intro-grid > .info-card:last-child:nth-child(3n + 1) {
+    grid-column: 2;
+  }
+}
 </style>
 <link rel="stylesheet" href="fba-nav.css?v=20261128-phase2">
 <script src="fba-nav.js?v=20261128-phase2" defer></script>
