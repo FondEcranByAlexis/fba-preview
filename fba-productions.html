@@ -260,7 +260,20 @@
         padding: 40px 16px;
       }
     }
-  </style>
+  
+/* Desktop width aligned with FBA Studio; mobile layout unchanged. */
+@media (min-width: 801px) {
+  main {
+    max-width: none;
+    padding-left: 7%;
+    padding-right: 7%;
+  }
+  .intro-grid,
+  .universe-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+</style>
 <link rel="stylesheet" href="fba-nav.css?v=20261128-phase2">
 <script src="fba-nav.js?v=20261128-phase2" defer></script>
 </head>
