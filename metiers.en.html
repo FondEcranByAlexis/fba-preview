@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#09090c">
+<title>FBA METIERS — The trades that make France</title>
+<meta name="description" content="Discover the trades, know-how, missions and women and men that make France live with FBA METIERS.">
+
+<style>
+:root {
+  --red: #ed1728;
+  --black: #09090c;
+  --panel: #15151b;
+  --silver: #d5d6dc;
+  --muted: #a4a5ae;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--black);
+  color: white;
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.7;
+}
+a { color: inherit; text-decoration: none; }
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(8,8,11,.96);
+  border-bottom: 1px solid #292930;
+  backdrop-filter: blur(12px);
+}
+.nav {
+  max-width: 1150px;
+  margin: auto;
+  padding: 15px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.brand {
+  font-size: 27px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+.brand span { color: var(--red); }
+.nav-links {
+  display: flex;
+  gap: 25px;
+  flex-wrap: wrap;
+  font-size: 14px;
+  color: var(--silver);
+}
+.nav-links a:hover { color: var(--red); }
+.hero {
+  min-height: 620px;
+  padding: 65px 20px 75px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at center, #291016 0%, #111016 42%, #09090c 75%);
+}
+.hero-content { max-width: 850px; }
+.hero img {
+  width: min(290px, 72vw);
+  height: auto;
+  display: block;
+  margin: 0 auto 25px;
+  filter: drop-shadow(0 0 22px rgba(237,23,40,.25));
+}
+.eyebrow {
+  color: var(--red);
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+h1 {
+  font-size: clamp(36px, 7vw, 66px);
+  line-height: 1.08;
+  margin: 12px 0;
+  text-transform: uppercase;
+}
+h1 span { color: var(--red); }
+.hero p {
+  color: var(--silver);
+  font-size: clamp(16px, 2.5vw, 21px);
+  max-width: 690px;
+  margin: 20px auto 30px;
+}
+.btn {
+  display: inline-block;
+  padding: 13px 24px;
+  margin: 6px;
+  border: 1px solid var(--red);
+  background: var(--red);
+  color: white;
+  border-radius: 4px;
+  font-weight: bold;
+  transition: .2s;
+}
+.btn:hover { background: transparent; }
+.btn-outline { background: transparent; }
+section {
+  max-width: 1150px;
+  margin: auto;
+  padding: 75px 22px;
+}
+.section-title { text-align: center; margin-bottom: 42px; }
+.section-title h2 {
+  font-size: clamp(29px, 5vw, 43px);
+  margin: 8px 0;
+  text-transform: uppercase;
+}
+.section-title p {
+  color: var(--muted);
+  max-width: 680px;
+  margin: auto;
+}
+.red-line {
+  width: 85px;
+  height: 4px;
+  background: var(--red);
+  margin: 20px auto;
+}
+.intro-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+}
+.info-card, .job-card, .engagement {
+  background: linear-gradient(145deg, #19191f, #101014);
+  border: 1px solid #34343d;
+  border-radius: 12px;
+  padding: 28px;
+}
+.info-card h3, .job-card h3 {
+  margin-top: 0;
+  font-size: 22px;
+}
+.info-card p, .job-card p { color: var(--muted); }
+.job-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+}
+  .category-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin: 35px 0;
+}
+
+.category-card {
+    display: block;
+    overflow: hidden;
+    text-decoration: none;
+    text-align: center;
+    background: linear-gradient(145deg, #19191f, #09090c);
+    border: 1px solid #34343d;
+    border-radius: 14px;
+    transition: .3s;
+}
+
+.category-card:hover {
+    border-color: #ed1728;
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px #ed172833;
+}
+
+.category-card img {
+    width: 100%;
+    height: 150px;
+    object-fit: contain;
+    padding: 15px;
+    background: #101015;
+}
+
+.category-card h3 {
+    color: white;
+    font-size: 19px;
+    margin: 15px 8px 8px;
+}
+
+.category-card p {
+    color: #a4a5ae;
+    font-size: 13px;
+    padding: 0 12px 18px;
+}
+
+@media (max-width: 700px) {
+    .category-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .category-card img {
+        height: 115px;
+    }
+
+    .category-card h3 {
+        font-size: 15px;
+    }
+}
+.job-card { overflow: hidden; padding: 0; }
+.job-top {
+  min-height: 145px;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle, #36121a, #111116 70%);
+  border-bottom: 1px solid #34343d;
+}
+.job-symbol {
+  font-size: 58px;
+  color: var(--red);
+  font-weight: 900;
+}
+.job-content { padding: 25px; }
+.job-content h3 { margin-bottom: 8px; }
+.tag {
+  display: inline-block;
+  border: 1px solid #6b252e;
+  color: #ff7882;
+  border-radius: 20px;
+  padding: 3px 10px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.details {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.detail {
+  background: #15151b;
+  border: 1px solid #303039;
+  padding: 23px;
+  border-radius: 10px;
+  text-align: center;
+}
+.detail strong {
+  display: block;
+  color: var(--red);
+  font-size: 19px;
+  margin-bottom: 8px;
+}
+.detail p { color: var(--muted); font-size: 14px; }
+.engagement {
+  text-align: center;
+  background: radial-gradient(ellipse at top, #301018, #111116 70%);
+  padding: 45px 25px;
+}
+.engagement h2 { font-size: clamp(27px, 5vw, 40px); }
+.engagement p {
+  max-width: 650px;
+  margin: 15px auto 25px;
+  color: var(--silver);
+}
+footer {
+  border-top: 1px solid #303039;
+  padding: 30px 20px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+}
+footer strong { color: white; }
+footer a { color: var(--red); }
+@media(max-width:700px) {
+  .nav { align-items: flex-start; flex-direction: column; }
+  .nav-links { gap: 15px; }
+  .hero { min-height: 560px; }
+  .intro-grid, .job-grid { grid-template-columns: 1fr; }
+  .details { grid-template-columns: 1fr; }
+  section { padding: 55px 18px; }
+}
+
+/* Desktop layout aligned with FBA Studio; existing mobile layout retained. */
+@media (min-width: 801px) {
+  main > section {
+    max-width: none;
+    padding-left: 7%;
+    padding-right: 7%;
+  }
+  .intro-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .intro-grid > .info-card:last-child:nth-child(3n + 1) {
+    grid-column: 2;
+  }
+}
+</style>
+<link rel="stylesheet" href="fba-nav.css?v=20261128-phase2">
+<script src="fba-nav-en.js?v=20261206-en1" defer></script>
+<link rel="alternate" hreflang="fr" href="metiers.html"><link rel="alternate" hreflang="en" href="metiers.en.html"><script src="fba-language.js?v=20261206-en1" defer></script></head>
+
+<body>
+<header class="fba-global-header"><a class="fba-global-brand" href="en.html" aria-label="Accueil FBA">FBA<span>.</span></a></header>
+
+<main>
+  <div class="hero">
+    <div class="hero-content">
+      <img src="https://raw.githubusercontent.com/FondEcranByAlexis/fba-site/main/images/fba-metiers.png" alt="FBA Logo Trades">
+      <div class="eyebrow">Un univers FondEcranByAlexis</div>
+      <h1>The trades that make <span>France.</span></h1>
+      <p>
+        Behind every job, there are women and men, skills, commitment and a story to tell.
+      </p>
+      <a class="btn" href="#collections">Discovering the trades</a>
+      <a class="btn btn-outline" href="#presentation">OUR MISSION</a>
+    </div>
+  </div>
+
+  <section id="presentation">
+    <div class="section-title">
+      <div class="eyebrow">Notre univers</div>
+      <h2>Highlighting the trades</h2>
+      <div class="red-line"></div>
+      <p>
+        FBA METIERS values the professions, know-how and people who contribute every day to make our society work.
+      </p>
+    </div>
+
+    <div class="intro-grid">
+      <article class="info-card">
+        <h3>Discover</h3>
+        <p>
+          Understand the missions, daily life, responsibilities and realities of each profession.
+        </p>
+      </article>
+      <article class="info-card">
+        <h3>Valoriser</h3>
+        <p>
+          Highlighting the skills, pathways and commitment of those who work in these occupations.
+        </p>
+      </article>
+      <article class="info-card">
+        <h3>Informer</h3>
+        <p>
+          Present the training, opportunities for change, benefits and difficulties of the professions.
+        </p>
+      </article>
+      <article class="info-card">
+        <h3>Partager</h3>
+        <p>
+          To discover sometimes unknown universes and make you want to learn more.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <section id="collections">
+    <div class="section-title">
+      <div class="eyebrow">Our first collections</div>
+      <h2>Discovering the trades</h2>
+      <div class="red-line"></div>
+      <p>
+        Each profession deserves to be presented with precision, respect and passion.
+      </p>
+    </div>
+<div class="category-grid">
+
+  <a href="fba-secours.en.html" class="category-card">
+    <img src="https://raw.githubusercontent.com/FondEcranByAlexis/fba-site/main/images/fba-secours.png" alt="Secours">
+    <h3>SECOURS</h3>
+    <p>Firefighters, paramedics and first aid workers</p>
+  </a>
+
+  <a href="fba-btp.en.html" class="category-card">
+    <img src="https://raw.githubusercontent.com/FondEcranByAlexis/fba-site/main/images/fba-btp.png" alt="BTP">
+    <h3>BTP</h3>
+    <p>Electricians, masons, grutiers and artisans</p>
+  </a>
+
+  <a href="fba-force-ordre.en.html" class="category-card">
+    <img src="https://raw.githubusercontent.com/FondEcranByAlexis/fba-site/main/images/fba-force-ordre.png" alt="Law enforcement">
+    <h3>LAW ENFORCEMENT</h3>
+    <p>Police, Gendarmerie and CRS</p>
+  </a>
+
+  <a href="fba-defense.en.html" class="category-card">
+    <img src="https://raw.githubusercontent.com/FondEcranByAlexis/fba-site/main/images/fba-defense.png" alt="Defence">
+    <h3>DEFENCE</h3>
+    <p>Army, air and marine</p>
+  </a>
+
+  <a href="metiers-insolites.en.html" class="category-card">
+    <img src="https://raw.githubusercontent.com/FondEcranByAlexis/fba-site/main/images/fba-metier-insolite.png" alt="Unusual trades">
+    <h3>UNUSUAL TRADES</h3>
+    <p>Rare and specialized occupations</p>
+  </a>
+
+</div>
+    <div class="job-grid">
+      <article class="job-card">
+        <div class="job-top">
+          <div class="job-symbol">⚡</div>
+        </div>
+        <div class="job-content">
+          <span class="tag">Form in preparation</span>
+          <h3>Electrician</h3>
+          <p>
+            Installation, connection, maintenance and troubleshooting: discover an essential profession in everyday life.
+          </p>
+        </div>
+      </article>
+
+      <article class="job-card">
+        <div class="job-top">
+          <div class="job-symbol">✚</div>
+        </div>
+        <div class="job-content">
+          <span class="tag">Form in preparation</span>
+          <h3>Pompier</h3>
+          <p>
+            Helping people, fighting fires, responding and engaging in the service of all.
+          </p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-title">
+      <div class="eyebrow">Notre approche</div>
+      <h2>A trade, several facets</h2>
+      <div class="red-line"></div>
+      <p>For each collection, several discovery angles.</p>
+    </div>
+    <div class="details">
+      <div class="detail">
+        <strong>01 — Missions</strong>
+        <p>The activities and daily life of the trade.</p>
+      </div>
+      <div class="detail">
+        <strong>02 — Training</strong>
+        <p>The routes to the profession.</p>
+      </div>
+      <div class="detail">
+        <strong>03 — Reality</strong>
+        <p>Benefits, constraints and developments.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="communaute">
+    <div class="engagement">
+      <div class="eyebrow">The FBA community</div>
+      <h2>What profession do you want to discover?</h2>
+      <p>
+        Do you have a passion for a profession? Do you think a profession deserves to be highlighted? Your idea will inspire a future FBA METIERS collection.
+      </p>
+      <a class="btn" href="en.html">Return to FBA</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <strong>FBA TRADES</strong> — A world of FondsEcranByAlexis<br>
+  <p>Trades, know-how and those who make France.</p>
+  <a href="en.html">Retour au site principal</a>
+</footer>
+</body>
+</html>

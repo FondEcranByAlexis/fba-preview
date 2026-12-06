@@ -1,0 +1,1108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#08090d">
+<meta name="description" content="FBA Wallpapers Formula 1: discover the 22 drivers of the 2026 season, their portraits and the F1 wallpaper collections.">
+<title>Formula 1</title>
+
+<style>
+:root {
+  --bg: #08090d;
+  --panel: #12151c;
+  --red: #ed1726;
+  --white: #f5f6f8;
+  --muted: #a8adb8;
+  --line: #303541;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 110px;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--white);
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:focus-visible {
+  outline: 3px solid #ff5964;
+  outline-offset: 4px;
+}
+
+.wrap {
+  width: min(1160px, 92%);
+  margin: auto;
+}
+
+/* HEADER */
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(8,9,13,.94);
+  border-bottom: 1px solid #292d37;
+  backdrop-filter: blur(12px);
+}
+
+.top {
+  min-height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.brand {
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  font-size: 21px;
+  white-space: nowrap;
+}
+
+.brand span,
+h1 span,
+h2 span {
+  color: var(--red);
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px 22px;
+  font-size: 14px;
+  color: #d5d8df;
+}
+
+nav a { padding: 8px 0; }
+nav a:hover { color: var(--red); }
+
+/* HERO */
+
+.hero {
+  padding: 85px 0 75px;
+  text-align: center;
+  background: radial-gradient(
+    ellipse at center,
+    #351019 0%,
+    #11141b 48%,
+    #08090d 82%
+  );
+  border-bottom: 1px solid #292d37;
+}
+
+.eyebrow {
+  color: #ff5964;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+h1 {
+  font-size: clamp(42px,9vw,78px);
+  line-height: 1.05;
+  letter-spacing: -2px;
+  margin: 20px 0;
+}
+
+.hero p {
+  max-width: 700px;
+  margin: auto;
+  color: #c1c5ce;
+  font-size: clamp(15px,2vw,19px);
+  line-height: 1.8;
+}
+
+.slogan {
+  margin-top: 25px;
+  color: #a8adb8;
+  font-size: 12px;
+  letter-spacing: 3px;
+  font-weight: 800;
+}
+
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 14px;
+  max-width: 650px;
+  margin: 35px auto 0;
+}
+
+.hero-stat {
+  padding: 18px 10px;
+  border: 1px solid #42313c;
+  border-radius: 12px;
+  background: rgba(12,14,20,.8);
+}
+
+.hero-stat strong {
+  display: block;
+  color: #ff5964;
+  font-size: clamp(26px,4vw,38px);
+}
+
+.hero-stat span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* SECTIONS */
+
+.content-section {
+  padding: 70px 0;
+}
+
+.section-head {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.section-head h2 {
+  font-size: clamp(27px,4vw,42px);
+  margin: 12px 0;
+  line-height: 1.2;
+}
+
+.section-head p {
+  color: var(--muted);
+  max-width: 700px;
+  margin: auto;
+}
+
+.redline {
+  width: 64px;
+  height: 3px;
+  background: var(--red);
+  margin: 17px auto 0;
+}
+
+.category-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 40px;
+}
+
+.category-nav a {
+  padding: 11px 19px;
+  border: 1px solid #713039;
+  border-radius: 25px;
+  font-size: 12px;
+  font-weight: 800;
+  transition: background .2s;
+}
+
+.category-nav a:hover {
+  background: var(--red);
+}
+
+/* DRIVER CARDS */
+
+.wallpaper-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 20px;
+}
+
+.wallpaper-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--panel);
+  border: 1px solid #383d49;
+  border-radius: 14px;
+  transition: transform .25s,border-color .25s;
+}
+
+.wallpaper-card:hover {
+  border-color: var(--red);
+  transform: translateY(-4px);
+}
+
+.wallpaper-preview {
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  background: linear-gradient(
+    145deg,#351014,#151515 65%,#080808
+  );
+  border-bottom: 1px solid #303541;
+}
+
+.wallpaper-preview img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.wallpaper-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 18px;
+}
+
+.wallpaper-info h3 {
+  font-size: 18px;
+  margin: 0 0 7px;
+}
+
+.wallpaper-info p {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 0 0 18px;
+  flex: 1;
+}
+
+.view-profile {
+  display: block;
+  text-align: center;
+  padding: 12px;
+  background: var(--red);
+  border: 1px solid var(--red);
+  border-radius: 6px;
+  color: white;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.view-profile:hover {
+  background: #b81929;
+}
+
+/* COMING SOON */
+
+.coming-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 20px;
+}
+
+.coming-card {
+  padding: 30px 22px;
+  background: linear-gradient(145deg,#171b24,#0e1016);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  text-align: center;
+}
+
+.coming-card .symbol {
+  font-size: 34px;
+  margin-bottom: 15px;
+}
+
+.coming-card h3 {
+  font-size: 18px;
+  margin: 0 0 12px;
+}
+
+.coming-card p {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 0 0 18px;
+}
+
+.status {
+  display: inline-block;
+  padding: 7px 12px;
+  border: 1px solid #713039;
+  border-radius: 20px;
+  color: #ed7c86;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+/* NOTICE */
+
+.notice {
+  padding: 28px;
+  border: 1px solid #713039;
+  border-radius: 14px;
+  background: #170d12;
+  text-align: center;
+}
+
+.notice strong {
+  color: #ff7a86;
+  font-size: 15px;
+}
+
+.notice p {
+  max-width: 760px;
+  margin: 12px auto 0;
+  color: #c1c5ce;
+  font-size: 14px;
+}
+
+.return {
+  text-align: center;
+  margin-top: 28px;
+}
+
+.back {
+  display: inline-block;
+  padding: 13px 22px;
+  border: 1px solid var(--red);
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.back:hover {
+  background: var(--red);
+}
+
+/* FOOTER */
+
+footer {
+  border-top: 1px solid #292d37;
+  padding: 32px 15px;
+  text-align: center;
+  color: #858c99;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+footer strong { color: #ddd; }
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px 24px;
+  margin-top: 15px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+  .wallpaper-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+
+  .coming-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .top {
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 12px 0;
+  }
+
+  nav {
+    width: 100%;
+    gap: 10px 16px;
+    font-size: 12px;
+  }
+
+  .wallpaper-grid {
+    gap: 12px;
+  }
+
+  .wallpaper-info {
+    padding: 11px;
+  }
+
+  .wallpaper-info h3 {
+    font-size: 14px;
+  }
+
+  .wallpaper-info p {
+    font-size: 11px;
+  }
+
+  .view-profile {
+    font-size: 10px;
+    padding: 10px 5px;
+  }
+
+  .coming-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    padding: 60px 0;
+  }
+
+  .content-section {
+    padding: 52px 0;
+  }
+
+  .hero-stats {
+    gap: 8px;
+  }
+
+  .hero-stat {
+    padding: 14px 5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  .wallpaper-card {
+    transition: none;
+  }
+
+  .wallpaper-card:hover {
+    transform: none;
+  }
+}
+
+/* Panier partagé Preview : ajout directement depuis les collections */
+.fba-add-f1{display:block;width:100%;margin-top:11px;padding:12px 8px;border:1px solid #ed1726;border-radius:7px;background:#ad1725;color:white;font:800 12px/1.4 Arial,sans-serif;cursor:pointer}.fba-add-f1:hover,.fba-add-f1:focus-visible{background:#ed1726}.fba-f1-cartbar{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:12px;padding:15px;margin:0 auto 22px;border:1px solid #454955;border-radius:12px;background:#151820}.fba-f1-cartbar a{display:inline-block;padding:9px 15px;border:1px solid #ed1726;border-radius:7px;font-weight:800}.fba-f1-cartbar span{color:#c7cbd4}.fba-f1-feedback{min-height:22px;text-align:center;color:#f1b2b7;font-size:13px}
+</style>
+<link rel="stylesheet" href="fba-nav.css?v=20261128-phase2">
+<script src="fba-nav-en.js?v=20261206-en1" defer></script>
+<link rel="alternate" hreflang="fr" href="fba-wallpapers-f1.html"><link rel="alternate" hreflang="en" href="fba-wallpapers-f1.en.html"><script src="fba-language.js?v=20261206-en1" defer></script></head>
+
+<body>
+
+<header class="fba-global-header"><a class="fba-global-brand" href="en.html" aria-label="Accueil FBA">FBA<span>.</span></a></header>
+
+<main>
+
+<section class="hero">
+
+  <div class="wrap">
+
+    <div class="eyebrow">
+      FBA Wallpapers presents
+    </div>
+
+    <h1>
+      FORMULA <span>1</span>
+    </h1>
+
+    <p>
+      Find the world of Formula 1 through wallpapers dedicated to drivers, stables and championship circuits.
+    </p>
+
+    <div class="slogan">
+      THE IMAGE IS COMING TO LIFE.
+    </div>
+
+    <div class="hero-stats">
+
+      <div class="hero-stat">
+        <strong>22</strong>
+        <span>Drivers</span>
+      </div>
+
+      <div class="hero-stat">
+        <strong>66</strong>
+        <span>Establishments</span>
+      </div>
+
+      <div class="hero-stat">
+        <strong>2026</strong>
+        <span>Season F1</span>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section class="content-section" id="pilotes">
+
+  <div class="wrap">
+
+    <div class="section-head">
+      <div class="eyebrow">
+        Collection principale
+      </div>
+
+      <h2>
+        LES <span>22 PILOTS · 2026</span>
+      </h2>
+
+      <p>
+        Discover the portraits and access the three creations of each driver: Portrait, Racing and Celebration.
+      </p>
+
+      <div class="redline"></div>
+    </div>
+
+    <div class="category-nav">
+      <a href="#pilotes">PILOTS 2026</a>
+      <a href="fba-f1-monoplaces-2026.en.html">SINGLE-SEATERS 2026</a>
+      <a href="fba-f1-ecuries-2026.en.html">ECURITIES 2026</a>
+      <a href="fba-f1-circuits-2026.en.html">CIRCUITS 2026</a>
+    </div>
+
+    
+    <div class="wallpaper-grid">
+
+      <!-- RED BULL -->
+
+      <article class="wallpaper-card">
+        <div class="wallpaper-preview">
+          <img src="https://raw.githubusercontent.com/FondEcranByAlexis/fba-site/main/images/f1/f1-verstappen-portrait-apercu.jpg" alt="Max Verstappen" loading="lazy">
+        </div>
+        <div class="wallpaper-info">
+          <h3>Max Verstappen</h3>
+          <p>Red Bull Racing · N° 3</p>
+          <a class="view-profile" href="pilote-max-verstappen.en.html">
+            VOIR LA FICHE
+          </a>
+          
+        </div>
+      </article>
+
+      <article class="wallpaper-card">
+        <div class="wallpaper-preview">
+          <img src="https://raw.githubusercontent.com/FondEcranByAlexis/fba-site/main/images/f1/f1-hadjar-portrait-apercu.jpg" alt="Isack Hadjar" loading="lazy">
+        </div>
+        <div class="wallpaper-info">
+          <h3>Isack Hadjar</h3>
+          <p>Red Bull Racing</p>
+          <a class="view-profile" href="pilote-isack-hadjar.en.html">
+            VOIR LA FICHE
+          </a>
+          
+        </div>
+      </article>
+
+      <!-- FERRARI -->
+
+      <article class="wallpaper-card">
+        <div class="wallpaper-preview">
+          <img src="https://raw.githubusercontent.com/FondEcranByAlexis/fba-site/main/images/f1/f1-leclerc-portrait-apercu.jpg" alt="Charles Leclerc" loading="lazy">
+        </div>
+        <div class="wallpaper-info">
+          <h3>Charles Leclerc</h3>
+          <p>Scuderia Ferrari · N° 16</p>
+          <a class="view-profile" href="pilote-charles-leclerc.en.html">
+            VOIR LA FICHE
+          </a>
+          
+        </div>
+      </article>
+
+      <article class="wallpaper-card">
+        <div class="wallpaper-preview">
+          <img src="https://raw.githubusercontent.com/FondEcranByAlexis/fba-site/main/images/f1/f1-hamilton-portrait-apercu.jpg" alt="Lewis Hamilton" loading="lazy">
+        </div>
+        <div class="wallpaper-info">
+          <h3>Lewis Hamilton</h3>
+          <p>Scuderia Ferrari · No. 44</p>
+          <a class="view-profile" href="pilote-lewis-hamilton.en.html">
+            VOIR LA FICHE
+          </a>
+          
+        </div>
+      </article>
+
+      <!-- MERCEDES -->
+
+      <article class="wallpaper-card">
+        <div class="wallpaper-preview">
+          <img src="https://raw.githubusercontent.com/FondEcranByAlexis/fba-site/main/images/f1/f1-russell-portrait-apercu.jpg" alt="George Russell" loading="lazy">
+        </div>
+        <div class="wallpaper-info">
+          <h3>George Russell</h3>
+          <p>Mercedes · No. 63</p>
+          <a class="view-profile" href="pilote-george-russell.en.html">
+            VOIR LA FICHE
+          </a>
+          
+        </div>
+      </article>
+
+      <article class="wallpaper-card">
+        <div class="wallpaper-preview">
+          <img src="https://raw.githubusercontent.com/FondEcranByAlexis/fba-site/main/images/f1/f1-antonelli-portrait-apercu.jpg" alt="Kimi Antonelli" loading="lazy">
+        </div>
+        <div class="wallpaper-info">
+          <h3>Kimi Antonelli</h3>
+          <p>Mercedes · No. 12</p>
+          <a class="view-profile" href="pilote-kimi-antonelli.en.html">
+            VOIR LA FICHE
+          </a>
+          
+        </div>
+      </article>
+
+      <!-- MCLAREN -->
+
+      <article class="wallpaper-card">
+        <div class="wallpaper-preview">
+          <img src="https://raw.githubusercontent.com/FondEcranByAlexis/fba-site/main/images/f1/f1-norris-portrait-apercu.jpg" alt="Lando Norris" loading="lazy">
+        </div>
+        <div class="wallpaper-info">
+          <h3>Lando Norris</h3>
+          <p>McLaren · No. 1</p>
+          <a class="view-profile" href="pilote-lando-norris.en.html">
+            VOIR LA FICHE
+          </a>
+          
+        </div>
+      </article>
+
+      <article class="wallpaper-card">
+        <div class="wallpaper-preview">
+          <img src="https://raw.githubusercontent.com/FondEcranByAlexis/fba-site/main/images/f1/f1-piastri-portrait-apercu.jpg" alt="Oscar Piastri" loading="lazy">
+        </div>
+        <div class="wallpaper-info">
+          <h3>Oscar Piastri</h3>
+          <p>McLaren · No. 81</p>
+          <a class="view-profile" href="pilote-oscar-piastri.en.html">
+            VOIR LA FICHE
+          </a>
+          
+        </div>
+      </article>
+
+      <!-- ASTON MARTIN -->
+
+      <article class="wallpaper-card">
+        <div class="wallpaper-preview">
+          <img src="https://raw.githubusercontent.com/FondEcranByAlexis/fba-site/main/images/f1/f1-alonso-portrait-apercu.jpg" alt="Fernando Alonso" loading="lazy">
+        </div>
+        <div class="wallpaper-info">
+          <h3>Fernando Alonso</h3>
+          <p>Aston Martin · No. 14</p>
+          <a class="view-profile" href="pilote-fernando-alonso.en.html">
+            VOIR LA FICHE
+          </a>
+          
+        </div>
+      </article>
+
+      <article class="wallpaper-card">
+        <div class="wallpaper-preview">
+          <img src="https://raw.githubusercontent.com/FondEcranByAlexis/fba-site/main/images/f1/f1-stroll-portrait-apercu.jpg" alt="Lance Stroll" loading="lazy">
+        </div>
+        <div class="wallpaper-info">
+          <h3>Lance Stroll</h3>
+          <p>Aston Martin · No. 18</p>
+          <a class="view-profile" href="pilote-lance-stroll.en.html">
+            VOIR LA FICHE
+          </a>
+          
+        </div>
+      </article>
+
+      <!-- RACING BULLS -->
+
+      <article class="wallpaper-card">
+        <div class="wallpaper-preview">
+          <img src="https://raw.githubusercontent.com/FondEcranByAlexis/fba-site/main/images/f1/f1-lawson-portrait-apercu.jpg" alt="Liam Lawson" loading="lazy">
+        </div>
+        <div class="wallpaper-info">
+          <h3>Liam Lawson</h3>
+          <p>Racing Bulls · N° 30</p>
+          <a class="view-profile" href="pilote-liam-lawson.en.html">
+            VOIR LA FICHE
+          </a>
+          
+        </div>
+      </article>
+
+      <article class="wallpaper-card">
+        <div class="wallpaper-preview">
+          <img src="https://raw.githubusercontent.com/FondEcranByAlexis/fba-site/main/images/f1/f1-lindblad-portrait-apercu.jpg" alt="Arvid Lindblad" loading="lazy">
+        </div>
+        <div class="wallpaper-info">
+          <h3>Arvid Lindblad</h3>
+          <p>Racing Bulls · No. 41</p>
+          <a class="view-profile" href="pilote-arvid-lindblad.en.html">
+            VOIR LA FICHE
+          </a>
+          
+        </div>
+      </article>
+
+      <!-- ALPINE -->
+
+      <article class="wallpaper-card">
+        <div class="wallpaper-preview">
+          <img src="https://raw.githubusercontent.com/FondEcranByAlexis/fba-site/main/images/f1/f1-gasly-portrait-apercu.jpg" alt="Pierre Gasly" loading="lazy">
+        </div>
+        <div class="wallpaper-info">
+          <h3>Pierre Gasly</h3>
+          <p>Alpine · No. 10</p>
+          <a class="view-profile" href="pilote-pierre-gasly.en.html">
+            VOIR LA FICHE
+          </a>
+          
+        </div>
+      </article>
+
+      <article class="wallpaper-card">
+        <div class="wallpaper-preview">
+          <img src="https://raw.githubusercontent.com/FondEcranByAlexis/fba-site/main/images/f1/f1-colapinto-portrait-apercu.jpg" alt="Franco Colapinto" loading="lazy">
+        </div>
+        <div class="wallpaper-info">
+          <h3>Franco Colapinto</h3>
+          <p>Alpine · No. 43</p>
+          <a class="view-profile" href="pilote-franco-colapinto.en.html">
+            VOIR LA FICHE
+          </a>
+          
+        </div>
+      </article>
+
+      <!-- AUDI -->
+
+      <article class="wallpaper-card">
+        <div class="wallpaper-preview">
+          <img src="https://raw.githubusercontent.com/FondEcranByAlexis/fba-site/main/images/f1/f1-hulkenberg-portrait-apercu.jpg" alt="Nico Hülkenberg" loading="lazy">
+        </div>
+        <div class="wallpaper-info">
+          <h3>Nico Hülkenberg</h3>
+          <p>Audi · No. 27</p>
+          <a class="view-profile" href="pilote-nico-hulkenberg.en.html">
+            VOIR LA FICHE
+          </a>
+          
+        </div>
+      </article>
+
+      <article class="wallpaper-card">
+        <div class="wallpaper-preview">
+          <img src="https://raw.githubusercontent.com/FondEcranByAlexis/fba-site/main/images/f1/f1-bortoleto-portrait-apercu.jpg" alt="Gabriel Bortoleto" loading="lazy">
+        </div>
+        <div class="wallpaper-info">
+          <h3>Gabriel Bortoleto</h3>
+          <p>Audi · No. 5</p>
+          <a class="view-profile" href="pilote-gabriel-bortoleto.en.html">
+            VOIR LA FICHE
+          </a>
+          
+        </div>
+      </article>
+
+      <!-- HAAS -->
+
+      <article class="wallpaper-card">
+        <div class="wallpaper-preview">
+          <img src="https://raw.githubusercontent.com/FondEcranByAlexis/fba-site/main/images/f1/f1-ocon-portrait-apercu.jpg" alt="Esteban Ocon" loading="lazy">
+        </div>
+        <div class="wallpaper-info">
+          <h3>Esteban Ocon</h3>
+          <p>Haas · No 31</p>
+          <a class="view-profile" href="pilote-esteban-ocon.en.html">
+            VOIR LA FICHE
+          </a>
+          
+        </div>
+      </article>
+
+      <article class="wallpaper-card">
+        <div class="wallpaper-preview">
+          <img src="https://raw.githubusercontent.com/FondEcranByAlexis/fba-site/main/images/f1/f1-bearman-portrait-apercu.jpg" alt="Oliver Bearman" loading="lazy">
+        </div>
+        <div class="wallpaper-info">
+          <h3>Oliver Bearman</h3>
+          <p>Haas · No 87</p>
+          <a class="view-profile" href="pilote-oliver-bearman.en.html">
+            VOIR LA FICHE
+          </a>
+          
+        </div>
+      </article>
+
+      <!-- CADILLAC -->
+
+      <article class="wallpaper-card">
+        <div class="wallpaper-preview">
+          <img src="https://raw.githubusercontent.com/FondEcranByAlexis/fba-site/main/images/f1/f1-perez-portrait-apercu.jpg" alt="Sergio Pérez" loading="lazy">
+        </div>
+        <div class="wallpaper-info">
+          <h3>Sergio Pérez</h3>
+          <p>Cadillac · No. 11</p>
+          <a class="view-profile" href="pilote-sergio-perez.en.html">
+            VOIR LA FICHE
+          </a>
+          
+        </div>
+      </article>
+
+      <article class="wallpaper-card">
+        <div class="wallpaper-preview">
+          <img src="https://raw.githubusercontent.com/FondEcranByAlexis/fba-site/main/images/f1/f1-bottas-portrait-apercu.jpg" alt="Valtteri Bottas" loading="lazy">
+        </div>
+        <div class="wallpaper-info">
+          <h3>Valtteri Bottas</h3>
+          <p>Cadillac · No 77</p>
+          <a class="view-profile" href="pilote-valtteri-bottas.en.html">
+            VOIR LA FICHE
+          </a>
+          
+        </div>
+      </article>
+
+      <!-- WILLIAMS -->
+
+      <article class="wallpaper-card">
+        <div class="wallpaper-preview">
+          <img src="https://raw.githubusercontent.com/FondEcranByAlexis/fba-site/main/images/f1/f1-albon-portrait-apercu.jpg" alt="Alexander Albon" loading="lazy">
+        </div>
+        <div class="wallpaper-info">
+          <h3>Alexander Albon</h3>
+          <p>Williams Racing · N° 23</p>
+          <a class="view-profile" href="pilote-alexander-albon.en.html">
+            VOIR LA FICHE
+          </a>
+          
+        </div>
+      </article>
+
+      <article class="wallpaper-card">
+        <div class="wallpaper-preview">
+          <img src="https://raw.githubusercontent.com/FondEcranByAlexis/fba-site/main/images/f1/f1-sainz-portrait-apercu.jpg" alt="Carlos Sainz" loading="lazy">
+        </div>
+        <div class="wallpaper-info">
+          <h3>Carlos Sainz</h3>
+          <p>Williams Racing · No. 55</p>
+          <a class="view-profile" href="pilote-carlos-sainz.en.html">
+            VOIR LA FICHE
+          </a>
+          
+        </div>
+      </article>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- COLLECTION ÉCURIES -->
+
+<section class="content-section" id="ecuries">
+
+  <div class="wrap">
+
+    <div class="section-head">
+
+      <div class="eyebrow">
+        Formula 1 Universe
+      </div>
+
+      <h2>
+        LES <span>TEAMS</span>
+      </h2>
+
+      <p>
+        Soon discover the teams, their single-seaters and their liveries through FBA Wallpapers creations.
+      </p>
+
+      <div class="redline"></div>
+
+    </div>
+
+    <div class="coming-grid">
+
+      <!-- ÉCURIES -->
+
+      <article class="coming-card">
+
+        <div class="symbol">🏎️</div>
+
+        <h3>
+          COLLECTION OF STABLES
+        </h3>
+
+        <p>
+          The Formula 1 World Championship teams, their identities and colours.
+        </p>
+
+        <span class="status">
+          PROCHAINEMENT
+        </span>
+
+      </article>
+
+      <!-- MONOPLACES -->
+
+      <article class="coming-card">
+
+        <div class="symbol">🔧</div>
+
+        <h3>
+          LES MONOPLACES
+        </h3>
+
+        <p>
+          Competition cars, their aerodynamic lines and technical details.
+        </p>
+
+        <span class="status">
+          PROCHAINEMENT
+        </span>
+
+      </article>
+
+      <!-- LIVRÉES -->
+
+      <article class="coming-card">
+
+        <div class="symbol">🏁</div>
+
+        <h3>
+          DELIVERY F1
+        </h3>
+
+        <p>
+          The iconic colours and designs of the 2026 season single-seaters.
+        </p>
+
+        <span class="status">
+          PROCHAINEMENT
+        </span>
+
+      </article>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- COLLECTION CIRCUITS -->
+<section class="content-section" id="circuits" style="background:#0d1016;border-top:1px solid #292d37;border-bottom:1px solid #292d37;">
+<div class="wrap"><div class="section-head"><div class="eyebrow">Collection 2026</div><h2>LES <span>22 CIRCUITS</span></h2><p>The 22 posters of the Grand Prix 2026, directly in the FBA Wallpapers collection. Protected previews, without direct download.</p><div class="redline"></div></div>
+<style>.fba-circuit-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:20px}.fba-circuit-card{overflow:hidden;background:#171a22;border:1px solid #343944;border-radius:13px}.fba-circuit-image{position:relative;aspect-ratio:9/16;background:#222631;overflow:hidden}.fba-circuit-image img{width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none}.fba-circuit-watermark{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-25deg);white-space:nowrap;color:#ffffff88;font-size:23px;font-weight:900;letter-spacing:2px;text-shadow:0 2px 5px #000a;pointer-events:none}.fba-circuit-info{padding:15px}.fba-circuit-info small{color:#ff6775;font-weight:bold;letter-spacing:1px}.fba-circuit-info h3{margin:5px 0;font-size:21px}.fba-circuit-info p{margin:4px 0 14px;color:#bfc5d0;font-size:14px}.fba-circuit-info a{display:block;text-align:center;background:#db2031;border-radius:7px;padding:10px 6px;font-weight:bold;text-decoration:none;color:white}.fba-circuit-info a:hover{background:#f23649}</style>
+<div class="fba-circuit-grid"><article class="fba-circuit-card"><div class="fba-circuit-image"><img src="assets/circuits/australie.webp" alt="Grand Prix poster Australia 2026" loading="lazy" draggable="false"><span class="fba-circuit-watermark" aria-hidden="true">OVERVIEW FBA</span></div><div class="fba-circuit-info"><small>GRAND PRIX 01</small><h3>Australie</h3><p>Digital wallpaper</p></div></article>
+<article class="fba-circuit-card"><div class="fba-circuit-image"><img src="assets/circuits/chine.webp" alt="China Grand Prix Poster 2026" loading="lazy" draggable="false"><span class="fba-circuit-watermark" aria-hidden="true">OVERVIEW FBA</span></div><div class="fba-circuit-info"><small>GRAND PRIX 02</small><h3>Chine</h3><p>Digital wallpaper</p></div></article>
+<article class="fba-circuit-card"><div class="fba-circuit-image"><img src="assets/circuits/japon.webp" alt="Japan Grand Prix Poster 2026" loading="lazy" draggable="false"><span class="fba-circuit-watermark" aria-hidden="true">OVERVIEW FBA</span></div><div class="fba-circuit-info"><small>GRAND PRIX 03</small><h3>Japon</h3><p>Digital wallpaper</p></div></article>
+<article class="fba-circuit-card"><div class="fba-circuit-image"><img src="assets/circuits/miami.webp" alt="Miami Grand Prix Poster 2026" loading="lazy" draggable="false"><span class="fba-circuit-watermark" aria-hidden="true">OVERVIEW FBA</span></div><div class="fba-circuit-info"><small>GRAND PRIX 04</small><h3>Miami</h3><p>Digital wallpaper</p></div></article>
+<article class="fba-circuit-card"><div class="fba-circuit-image"><img src="assets/circuits/canada.webp" alt="Canada Grand Prix Poster 2026" loading="lazy" draggable="false"><span class="fba-circuit-watermark" aria-hidden="true">OVERVIEW FBA</span></div><div class="fba-circuit-info"><small>GRAND PRIX 05</small><h3>Canada</h3><p>Digital wallpaper</p></div></article>
+<article class="fba-circuit-card"><div class="fba-circuit-image"><img src="assets/circuits/monaco.webp" alt="Monaco Grand Prix Poster 2026" loading="lazy" draggable="false"><span class="fba-circuit-watermark" aria-hidden="true">OVERVIEW FBA</span></div><div class="fba-circuit-info"><small>GRAND PRIX 06</small><h3>Monaco</h3><p>Digital wallpaper</p></div></article>
+<article class="fba-circuit-card"><div class="fba-circuit-image"><img src="assets/circuits/barcelone.webp" alt="Barcelona Grand Prix Poster 2026" loading="lazy" draggable="false"><span class="fba-circuit-watermark" aria-hidden="true">OVERVIEW FBA</span></div><div class="fba-circuit-info"><small>GRAND PRIX 07</small><h3>Barcelone</h3><p>Digital wallpaper</p></div></article>
+<article class="fba-circuit-card"><div class="fba-circuit-image"><img src="assets/circuits/autriche.webp" alt="Grand Prix poster Austria 2026" loading="lazy" draggable="false"><span class="fba-circuit-watermark" aria-hidden="true">OVERVIEW FBA</span></div><div class="fba-circuit-info"><small>GRAND PRIX 08</small><h3>Autriche</h3><p>Digital wallpaper</p></div></article>
+<article class="fba-circuit-card"><div class="fba-circuit-image"><img src="assets/circuits/grande-bretagne.webp" alt="Great Britain Grand Prix Poster 2026" loading="lazy" draggable="false"><span class="fba-circuit-watermark" aria-hidden="true">OVERVIEW FBA</span></div><div class="fba-circuit-info"><small>GRAND PRIX 09</small><h3>United Kingdom</h3><p>Digital wallpaper</p></div></article>
+<article class="fba-circuit-card"><div class="fba-circuit-image"><img src="assets/circuits/belgique.webp" alt="Poster of the Grand Prix Belgium 2026" loading="lazy" draggable="false"><span class="fba-circuit-watermark" aria-hidden="true">OVERVIEW FBA</span></div><div class="fba-circuit-info"><small>GRAND PRIX 10</small><h3>Belgique</h3><p>Digital wallpaper</p></div></article>
+<article class="fba-circuit-card"><div class="fba-circuit-image"><img src="assets/circuits/hongrie.webp" alt="Grand Prix Poster Hungary 2026" loading="lazy" draggable="false"><span class="fba-circuit-watermark" aria-hidden="true">OVERVIEW FBA</span></div><div class="fba-circuit-info"><small>GRAND PRIX 11</small><h3>Hongrie</h3><p>Digital wallpaper</p></div></article>
+<article class="fba-circuit-card"><div class="fba-circuit-image"><img src="assets/circuits/pays-bas.webp" alt="Poster of the Grand Prix Netherlands 2026" loading="lazy" draggable="false"><span class="fba-circuit-watermark" aria-hidden="true">OVERVIEW FBA</span></div><div class="fba-circuit-info"><small>GRAND PRIX 12</small><h3>Netherlands</h3><p>Digital wallpaper</p></div></article>
+<article class="fba-circuit-card"><div class="fba-circuit-image"><img src="assets/circuits/italie.webp" alt="Italy Grand Prix Poster 2026" loading="lazy" draggable="false"><span class="fba-circuit-watermark" aria-hidden="true">OVERVIEW FBA</span></div><div class="fba-circuit-info"><small>GRAND PRIX 13</small><h3>Italie</h3><p>Digital wallpaper</p></div></article>
+<article class="fba-circuit-card"><div class="fba-circuit-image"><img src="assets/circuits/espagne.webp" alt="Spain Grand Prix Poster 2026" loading="lazy" draggable="false"><span class="fba-circuit-watermark" aria-hidden="true">OVERVIEW FBA</span></div><div class="fba-circuit-info"><small>GRAND PRIX 14</small><h3>Espagne</h3><p>Digital wallpaper</p></div></article>
+<article class="fba-circuit-card"><div class="fba-circuit-image"><img src="assets/circuits/azerbaidjan.webp" alt="Azerbaijan Grand Prix Poster 2026" loading="lazy" draggable="false"><span class="fba-circuit-watermark" aria-hidden="true">OVERVIEW FBA</span></div><div class="fba-circuit-info"><small>GRAND PRIX 15</small><h3>Azerbaijan</h3><p>Digital wallpaper</p></div></article>
+<article class="fba-circuit-card"><div class="fba-circuit-image"><img src="assets/circuits/singapour.webp" alt="Singapore Grand Prix Poster 2026" loading="lazy" draggable="false"><span class="fba-circuit-watermark" aria-hidden="true">OVERVIEW FBA</span></div><div class="fba-circuit-info"><small>GRAND PRIX 16</small><h3>Singapour</h3><p>Digital wallpaper</p></div></article>
+<article class="fba-circuit-card"><div class="fba-circuit-image"><img src="assets/circuits/etats-unis.webp" alt="America Grand Prix Poster 2026" loading="lazy" draggable="false"><span class="fba-circuit-watermark" aria-hidden="true">OVERVIEW FBA</span></div><div class="fba-circuit-info"><small>GRAND PRIX 17</small><h3>United States</h3><p>Digital wallpaper</p></div></article>
+<article class="fba-circuit-card"><div class="fba-circuit-image"><img src="assets/circuits/mexique.webp" alt="Mexico Grand Prix Poster 2026" loading="lazy" draggable="false"><span class="fba-circuit-watermark" aria-hidden="true">OVERVIEW FBA</span></div><div class="fba-circuit-info"><small>GRAND PRIX 18</small><h3>Mexique</h3><p>Digital wallpaper</p></div></article>
+<article class="fba-circuit-card"><div class="fba-circuit-image"><img src="assets/circuits/sao-paulo.webp" alt="São Paulo Grand Prix Poster 2026" loading="lazy" draggable="false"><span class="fba-circuit-watermark" aria-hidden="true">OVERVIEW FBA</span></div><div class="fba-circuit-info"><small>GRAND PRIX 19</small><h3>São Paulo</h3><p>Digital wallpaper</p></div></article>
+<article class="fba-circuit-card"><div class="fba-circuit-image"><img src="assets/circuits/las-vegas.webp" alt="Las Vegas Grand Prix Poster 2026" loading="lazy" draggable="false"><span class="fba-circuit-watermark" aria-hidden="true">OVERVIEW FBA</span></div><div class="fba-circuit-info"><small>GRAND PRIX 20</small><h3>Las Vegas</h3><p>Digital wallpaper</p></div></article>
+<article class="fba-circuit-card"><div class="fba-circuit-image"><img src="assets/circuits/qatar.webp" alt="Qatar Grand Prix Poster 2026" loading="lazy" draggable="false"><span class="fba-circuit-watermark" aria-hidden="true">OVERVIEW FBA</span></div><div class="fba-circuit-info"><small>GRAND PRIX 21</small><h3>Qatar</h3><p>Digital wallpaper</p></div></article>
+<article class="fba-circuit-card"><div class="fba-circuit-image"><img src="assets/circuits/abu-dhabi.webp" alt="Abu Dhabi Grand Prix Poster 2026" loading="lazy" draggable="false"><span class="fba-circuit-watermark" aria-hidden="true">OVERVIEW FBA</span></div><div class="fba-circuit-info"><small>GRAND PRIX 22</small><h3>Abu Dhabi</h3><p>Digital wallpaper</p></div></article></div></div></section>
+
+<!-- INFORMATIONS BOUTIQUE -->
+
+<section class="content-section">
+
+  <div class="wrap">
+
+    <div class="notice">
+
+      <strong>
+        COLLECTION UNDER DEVELOPMENT
+      </strong>
+
+      <p>
+        The sheets of the 22 pilots and their 66 screenshots are available.
+      </p>
+
+      <p>
+        The Circuits 2026 collection now presents the 22 posters in overview.
+      </p>
+
+      <p>
+        The creations are presented in preview. No HD payments or downloads are enabled yet.
+      </p>
+
+    </div>
+
+    <div class="return">
+
+      <a class="back" href="fba-wallpapers.en.html#automobile">
+        RETURN TO AUTOMOTIVE &amp; MECHANICAL SPORT
+      </a>
+
+    </div>
+
+    <div class="return">
+
+      <a class="back" href="fba-wallpapers.en.html">
+        TOUS LES UNIVERS FBA
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+
+  <div class="wrap">
+
+    <strong>
+      FONDECRANBYALEXIS
+    </strong>
+
+    <div>
+      FBA WALLPAPERS — FORMULA 1
+    </div>
+
+    <div>
+      © 2026 — All rights reserved.
+    </div>
+
+    <div class="footer-links">
+
+      <a href="en.html">
+        Home
+      </a>
+
+      <a href="fba-wallpapers.en.html">
+        FBA Wallpapers
+      </a>
+
+      <a href="fba-wallpapers.en.html#automobile">
+        Automobile
+      </a>
+
+      <a href="#pilotes">
+        The 22 pilots
+      </a>
+
+    </div>
+
+  </div>
+
+</footer>
+
+
+</body>
+</html>

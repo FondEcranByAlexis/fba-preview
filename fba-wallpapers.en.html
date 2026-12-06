@@ -1,0 +1,1093 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#08090d">
+<meta name="description" content="FBA Wallpapers by FondEcranByAlexis: discover our collections of Formula 1 wallpapers, aviation, rescue, automobile, nature, gaming and much more.">
+<title>FBA Wallpapers</title>
+
+<style>
+:root {
+  --bg: #08090d;
+  --panel: #12151c;
+  --red: #ed1726;
+  --white: #f5f6f8;
+  --muted: #a8adb8;
+  --line: #303541;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 105px;
+}
+
+body {
+  margin: 0;
+  background: radial-gradient(
+    ellipse at 50% -10%,
+    #28202a 0,
+    #08090d 48%
+  );
+  color: var(--white);
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:focus-visible {
+  outline: 3px solid #ff5964;
+  outline-offset: 4px;
+}
+
+.wrap {
+  width: min(1160px, 92%);
+  margin: auto;
+}
+
+/* HEADER */
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(8,9,13,.94);
+  border-bottom: 1px solid #292d37;
+  backdrop-filter: blur(12px);
+}
+
+.top {
+  min-height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.brand {
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  font-size: 21px;
+  white-space: nowrap;
+}
+
+.brand span,
+h1 span,
+h2 span {
+  color: var(--red);
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 12px 22px;
+  font-size: 14px;
+  color: #d5d8df;
+}
+
+nav a {
+  padding: 8px 0;
+}
+
+nav a:hover {
+  color: var(--red);
+}
+
+/* HERO */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  padding: 78px 0 72px;
+  border-bottom: 1px solid #292d37;
+  background: radial-gradient(
+    ellipse at 50% 20%,
+    rgba(237,23,38,.17),
+    transparent 65%
+  );
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  width: 520px;
+  height: 520px;
+  max-width: 95vw;
+  max-height: 95vw;
+  border: 1px solid rgba(237,23,38,.18);
+  border-radius: 50%;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%,-50%);
+  box-shadow:
+    0 0 100px rgba(237,23,38,.08),
+    inset 0 0 100px rgba(237,23,38,.04);
+  pointer-events: none;
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 1;
+}
+
+.logo {
+  display: block;
+  width: min(200px, 55%);
+  height: auto;
+  margin: 0 auto 25px;
+  filter: drop-shadow(0 0 20px #e3263640);
+}
+
+.eyebrow {
+  color: #ff5964;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+h1 {
+  font-size: clamp(36px, 7vw, 70px);
+  line-height: 1.05;
+  letter-spacing: -2px;
+  margin: 20px 0;
+  font-weight: 900;
+}
+
+.hero p {
+  max-width: 700px;
+  margin: 0 auto 28px;
+  color: #c1c5ce;
+  font-size: clamp(15px, 2vw, 19px);
+  line-height: 1.8;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.cta {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 14px 23px;
+  background: var(--red);
+  border: 1px solid var(--red);
+  border-radius: 6px;
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: .5px;
+  transition: background .2s, transform .2s;
+}
+
+.cta:hover {
+  background: #ff3442;
+  transform: translateY(-2px);
+}
+
+.cta.secondary {
+  background: transparent;
+  border-color: #565c69;
+}
+
+.cta.secondary:hover {
+  background: #191c25;
+}
+
+.slogan {
+  margin-top: 28px;
+  color: #a8adb8;
+  font-size: 12px;
+  letter-spacing: 3px;
+  font-weight: 800;
+}
+
+/* SECTIONS */
+
+section.content-section {
+  padding: 72px 0;
+}
+
+.section-head {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.section-head h2 {
+  font-size: clamp(27px, 4vw, 42px);
+  margin: 10px 0 12px;
+  line-height: 1.2;
+}
+
+.section-head p {
+  max-width: 720px;
+  margin: auto;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.redline {
+  height: 3px;
+  width: 64px;
+  background: var(--red);
+  margin: 17px auto 0;
+}
+
+/* INTRO */
+
+.intro-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 18px;
+}
+
+.panel {
+  padding: 26px;
+  background: linear-gradient(145deg,#171b24,#0e1016);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.number {
+  color: #ff5964;
+  font-size: 28px;
+  font-weight: 900;
+  margin-bottom: 12px;
+}
+
+.panel h3 {
+  font-size: 18px;
+  margin: 0 0 10px;
+}
+
+.panel p {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 0;
+}
+
+/* FORMULE 1 FEATURE */
+
+.f1-feature {
+  background: linear-gradient(
+    145deg,#171019,#10131a 65%,#0b0d13
+  );
+  border-top: 1px solid #292d37;
+  border-bottom: 1px solid #292d37;
+}
+
+.feature-panel {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  align-items: center;
+  gap: 32px;
+  padding: 40px;
+  border: 1px solid #3c303b;
+  border-radius: 16px;
+  background:
+    radial-gradient(
+      ellipse at 85% 20%,
+      rgba(237,23,38,.16),
+      transparent 60%
+    ),
+    #11141b;
+}
+
+.feature-panel h2 {
+  font-size: clamp(30px,4vw,44px);
+  line-height: 1.15;
+  margin: 12px 0;
+}
+
+.feature-panel p {
+  color: #c1c5ce;
+  line-height: 1.8;
+}
+
+.feature-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.feature-stats {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 14px;
+}
+
+.feature-stat {
+  padding: 24px 12px;
+  border: 1px solid #383d49;
+  border-radius: 12px;
+  background: #0c0e14;
+  text-align: center;
+}
+
+.feature-stat strong {
+  display: block;
+  font-size: clamp(28px,4vw,40px);
+  color: #ff5964;
+  margin-bottom: 8px;
+}
+
+.feature-stat span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* PREMIUM COLLECTIONS */
+
+.premium-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 24px;
+}
+
+.premium-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #383d49;
+  border-radius: 16px;
+  background: var(--panel);
+  transition:
+    transform .25s,
+    border-color .25s,
+    box-shadow .25s;
+}
+
+.premium-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--red);
+  box-shadow: 0 12px 38px #e3263625;
+}
+
+.premium-image {
+  position: relative;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  background: #111318;
+}
+
+.premium-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform .4s;
+}
+
+.premium-card:hover img {
+  transform: scale(1.025);
+}
+
+.premium-info {
+  padding: 20px;
+  border-top: 2px solid #7f1d27;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.premium-info h3 {
+  font-size: 18px;
+  margin: 0 0 10px;
+}
+
+.premium-info p {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 0 0 20px;
+  line-height: 1.7;
+  flex: 1;
+}
+
+.premium-link {
+  align-self: flex-start;
+  display: inline-block;
+  padding: 10px 13px;
+  border: 1px solid #8c303b;
+  border-radius: 6px;
+  color: #ff9ca5;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .5px;
+}
+
+.premium-card:hover .premium-link {
+  background: var(--red);
+  color: white;
+  border-color: var(--red);
+}
+
+/* OTHER COLLECTIONS */
+
+.other-section {
+  background: linear-gradient(
+    180deg,transparent,#10131a,transparent
+  );
+}
+
+.universe-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 18px;
+}
+
+.universe-card {
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: linear-gradient(145deg,#171b24,#0e1016);
+  transition: transform .2s,border-color .2s;
+}
+
+.universe-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--red);
+}
+
+.universe-card h3 {
+  font-size: 17px;
+  margin: 0 0 10px;
+}
+
+.universe-card p {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 0 0 18px;
+  flex: 1;
+}
+
+.status {
+  align-self: flex-start;
+  display: inline-block;
+  padding: 7px 10px;
+  border: 1px solid #713039;
+  border-radius: 20px;
+  color: #ed7c86;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .6px;
+}
+
+/* MISSION */
+
+.mission {
+  padding: 46px 28px;
+  text-align: center;
+  border: 1px solid #64232b;
+  border-radius: 16px;
+  background: radial-gradient(
+    ellipse at center,#291014,#10131a 75%
+  );
+}
+
+.mission h2 {
+  font-size: clamp(26px,4vw,38px);
+  margin: 0 0 15px;
+}
+
+.mission p {
+  max-width: 700px;
+  margin: auto;
+  color: #c1c5ce;
+  line-height: 1.8;
+}
+
+.mission-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+/* FOOTER */
+
+footer {
+  border-top: 1px solid #292d37;
+  padding: 32px 15px;
+  text-align: center;
+  color: #858c99;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+footer strong {
+  color: #ddd;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px 24px;
+  margin-top: 15px;
+}
+
+.footer-links a:hover {
+  color: white;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+  .premium-grid,
+  .intro-grid,
+  .universe-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+
+  .feature-panel {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .top {
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 12px 0;
+  }
+
+  nav {
+    width: 100%;
+    gap: 10px 16px;
+    font-size: 12px;
+  }
+
+  .hero {
+    padding: 60px 0;
+  }
+
+  .premium-grid,
+  .intro-grid,
+  .universe-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .premium-card {
+    width: 100%;
+    max-width: 390px;
+    margin: auto;
+  }
+
+  .feature-panel {
+    padding: 22px;
+  }
+
+  .feature-actions .cta {
+    width: 100%;
+  }
+
+  .feature-stat {
+    padding: 18px 8px;
+  }
+
+  section.content-section {
+    padding: 52px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .premium-card,
+  .premium-image img,
+  .universe-card,
+  .cta {
+    transition: none;
+  }
+
+  .premium-card:hover,
+  .premium-card:hover img,
+  .universe-card:hover,
+  .cta:hover {
+    transform: none;
+  }
+}
+
+/* Desktop content width aligned with FBA Studio; mobile layout unchanged. */
+@media (min-width: 851px) {
+  main > section.content-section > .wrap {
+    width: 86%;
+    max-width: none;
+  }
+}
+</style>
+<link rel="stylesheet" href="fba-nav.css?v=20261128-phase2">
+<script src="fba-nav-en.js?v=20261206-en1" defer></script>
+<link rel="alternate" hreflang="fr" href="fba-wallpapers.html"><link rel="alternate" hreflang="en" href="fba-wallpapers.en.html"><script src="fba-language.js?v=20261206-en1" defer></script></head>
+
+<body>
+
+<header class="fba-global-header"><a class="fba-global-brand" href="en.html" aria-label="Accueil FBA">FBA<span>.</span></a></header>
+
+<main>
+
+<section class="hero">
+  <div class="wrap hero-inner">
+
+    <img class="logo" src="https://raw.githubusercontent.com/FondEcranByAlexis/fba-site/main/images/fba-wallpapers.png" alt="Logo FBA Wallpapers">
+
+    <div class="eyebrow">
+      The universe of customization
+    </div>
+
+    <h1>
+      FBA <span>WALLPAPERS</span>
+    </h1>
+
+    <p>
+      Original, immersive and carefully designed wallpapers to showcase your passions and customize your screens.
+    </p>
+
+    <div class="hero-actions">
+
+      <a class="cta" href="#collections">
+        EXPLORER LES COLLECTIONS
+      </a>
+
+      <a class="cta secondary" href="fba-gratuit.en.html">FREE DOWNLOADS</a>
+      
+
+    </div>
+
+    <div class="slogan">
+      THE IMAGE IS COMING TO LIFE.
+    </div>
+
+  </div>
+</section>
+
+<section class="content-section">
+
+  <div class="wrap">
+
+    <div class="section-head">
+      <div class="eyebrow">Notre approche</div>
+      <h2>A UNIVERSE, <span>DES PASSIONS</span></h2>
+      <p>
+        Visual creations designed to give life to your passions.
+      </p>
+      <div class="redline"></div>
+    </div>
+
+    <div class="intro-grid">
+
+      <article class="panel">
+        <div class="number">01</div>
+        <h3>Original creation</h3>
+        <p>
+          Visual compositions designed to offer a unique identity to each collection.
+        </p>
+      </article>
+
+      <article class="panel">
+        <div class="number">02</div>
+        <h3>Visual quality</h3>
+        <p>
+          Images designed to highlight details, colors and atmospheres.
+        </p>
+      </article>
+
+      <article class="panel">
+        <div class="number">03</div>
+        <h3>Passion and diversity</h3>
+        <p>
+          Various collections around the universes that are passionate about us.
+        </p>
+      </article>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section class="content-section f1-feature">
+
+  <div class="wrap">
+
+    <div class="feature-panel">
+
+      <div>
+
+        <div class="eyebrow">
+          Collection to discover
+        </div>
+
+        <h2>
+          FORMULE <span>1</span><br>
+          FBA WALLPAPERS
+        </h2>
+
+        <p>
+          Find the 22 Formula 1 drivers in a collection of 66 creations: Portrait, Racing and Celebration.
+        </p>
+
+        <p>
+          Discover the biographies, statistics and protected overviews of each pilot. Creations are presented in a preview.
+        </p>
+
+        <div class="feature-actions">
+
+          <a class="cta" href="fba-wallpapers-f1.en.html">
+            DISCOVER THE PILOTS
+          </a>
+
+          <a class="cta secondary" href="#automobile">
+            UNIVERS AUTOMOBILE
+          </a>
+
+        </div>
+
+      </div>
+
+      <div class="feature-stats">
+
+        <div class="feature-stat">
+          <strong>22</strong>
+          <span>Pilots F1</span>
+        </div>
+
+        <div class="feature-stat">
+          <strong>66</strong>
+          <span>Wallpapers</span>
+        </div>
+
+        <div class="feature-stat">
+          <strong>3</strong>
+          <span>Creations by pilot</span>
+        </div>
+
+        <div class="feature-stat">
+          <strong>2026</strong>
+          <span>Collection F1</span>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<section class="content-section" id="collections">
+
+  <div class="wrap">
+
+    <div class="section-head">
+      <div class="eyebrow">Catalogue FBA</div>
+      <h2>NOS <span>THEMATIC COLLECTIONS</span></h2>
+      <p>
+        Choose your universe and discover the FBA collections.
+      </p>
+      <div class="redline"></div>
+    </div>
+
+    <div class="premium-grid">
+
+      <article class="premium-card" id="automobile">
+        <div class="premium-image">
+          <img src="https://raw.githubusercontent.com/FondEcranByAlexis/fba-site/main/images/couvertures/FBA_Wallpapers_Automobile_Premium.png" alt="Automotive and Mechanical Sports Coverage" loading="lazy">
+        </div>
+        <div class="premium-info">
+          <h3>Automobile and mechanical sports</h3>
+          <p>
+            Formula 1, MotoGP, sports cars and automotive universe.
+          </p>
+          <span class="premium-link">
+            <a href="fba-wallpapers-f1.en.html">FORMULA 1</a> · <a href="fba-motogp-2026.en.html">MOTOGP</a>
+          </span>
+        </div>
+      </article>
+
+      <article class="premium-card">
+        <div class="premium-image">
+          <img src="https://raw.githubusercontent.com/FondEcranByAlexis/fba-site/main/images/couvertures/FBA_Wallpapers_Aviation_Premium.png" alt="Aviation and sky giants coverage" loading="lazy">
+        </div>
+        <div class="premium-info">
+          <h3>Aviation and sky giants</h3>
+          <p>
+            Aircraft, helicopters, civil and military aviation.
+          </p>
+          <span class="premium-link">
+            COLLECTION IN PREPARATION
+          </span>
+        </div>
+      </article>
+
+      <article class="premium-card">
+        <div class="premium-image">
+          <img src="https://raw.githubusercontent.com/FondEcranByAlexis/fba-site/main/images/couvertures/FBA_Wallpapers_Secours_Premium.png" alt="Couverture Secours et interventions" loading="lazy">
+        </div>
+        <div class="premium-info">
+          <h3>Secours et interventions</h3>
+          <p>
+            Firefighters, rescues, vehicles and operations.
+          </p>
+          <span class="premium-link">
+            COLLECTION IN PREPARATION
+          </span>
+        </div>
+      </article>
+
+      <article class="premium-card">
+        <div class="premium-image">
+          <img src="https://raw.githubusercontent.com/FondEcranByAlexis/fba-site/main/images/couvertures/FBA_Wallpapers_France_Patrimoine_Premium.png" alt="Couverture France et patrimoine" loading="lazy">
+        </div>
+        <div class="premium-info">
+          <h3>France et patrimoine</h3>
+          <p>
+            Monuments, landscapes, regions and emblematic places.
+          </p>
+          <span class="premium-link">
+            COLLECTION IN PREPARATION
+          </span>
+        </div>
+      </article>
+
+      <article class="premium-card">
+        <div class="premium-image">
+          <img src="https://raw.githubusercontent.com/FondEcranByAlexis/fba-site/main/images/couvertures/FBA_Wallpapers_Defense_Premium.png" alt="Defence and Armed Forces Coverage" loading="lazy">
+        </div>
+        <div class="premium-info">
+          <h3>Defence and armed forces</h3>
+          <p>
+            Army, equipment, equipment and technology.
+          </p>
+          <span class="premium-link">
+            COLLECTION IN PREPARATION
+          </span>
+        </div>
+      </article>
+
+      <article class="premium-card">
+        <div class="premium-image">
+          <img src="https://raw.githubusercontent.com/FondEcranByAlexis/fba-site/main/images/couvertures/FBA_Wallpapers_BTP_Premium.png" alt="Couverture BTP et machines" loading="lazy">
+        </div>
+        <div class="premium-info">
+          <h3>BTP et machines</h3>
+          <p>
+            Construction equipment, trucks, machinery and major works.
+          </p>
+          <span class="premium-link">
+            COLLECTION IN PREPARATION
+          </span>
+        </div>
+      </article>
+
+      <article class="premium-card">
+        <div class="premium-image">
+          <img src="https://raw.githubusercontent.com/FondEcranByAlexis/fba-site/main/images/couvertures/FBA_Wallpapers_Nature_Premium.png" alt="Couverture Nature et paysages" loading="lazy">
+        </div>
+        <div class="premium-info">
+          <h3>Nature et paysages</h3>
+          <p>
+            Mountains, forests, panoramas and large spaces.
+          </p>
+          <span class="premium-link">
+            COLLECTION IN PREPARATION
+          </span>
+        </div>
+      </article>
+
+      <article class="premium-card">
+        <div class="premium-image">
+          <img src="https://raw.githubusercontent.com/FondEcranByAlexis/fba-site/main/images/couvertures/FBA_Wallpapers_Gaming_Premium.png" alt="Gaming Coverage and Digital Universes" loading="lazy">
+        </div>
+        <div class="premium-info">
+          <h3>Gaming and digital universe</h3>
+          <p>
+            Gamb ambiances, digital creations and virtual worlds.
+          </p>
+          <span class="premium-link">
+            COLLECTION IN PREPARATION
+          </span>
+        </div>
+      </article>
+
+      <article class="premium-card">
+        <div class="premium-image">
+          <img src="https://raw.githubusercontent.com/FondEcranByAlexis/fba-site/main/images/couvertures/FBA_Wallpapers_Collections_Speciales_Premium.png" alt="Special Collections Cover" loading="lazy">
+        </div>
+        <div class="premium-info">
+          <h3>Special collections</h3>
+          <p>
+            Thematic editions, limited series and original creations.
+          </p>
+          <span class="premium-link">
+            COLLECTION IN PREPARATION
+          </span>
+        </div>
+      </article>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section class="content-section other-section">
+
+  <div class="wrap">
+
+    <div class="section-head">
+      <div class="eyebrow">Explorer davantage</div>
+      <h2>NOS <span>THEMATIC UNIVERSE</span></h2>
+      <p>
+        Go directly to your favorite themes.
+      </p>
+      <div class="redline"></div>
+    </div>
+
+    <div class="universe-grid">
+
+      <a href="fba-wallpapers-f1.en.html" class="universe-card">
+        <h3>FORMULA 1</h3>
+        <p>
+          Pilots, stables, circuits and cars of the Queen discipline.
+        </p>
+        <span class="status">EXPLORE THE COLLECTION</span>
+      </a>
+
+      <a href="fba-f1-circuits-2026.en.html" class="universe-card">
+        <h3>CIRCUITS F1 2026</h3>
+        <p>Find each Grand Prix and its wallpapers directly in its sheet.</p>
+        <span class="status">VOIR LES FICHES CIRCUITS</span>
+      </a>
+
+      <a href="fba-motogp-2026.en.html" class="universe-card">
+        <h3>MOTOGP</h3>
+        <p>
+          Drivers, motorcycles and championship highlights.
+        </p>
+        <span class="status">EXPLORE THE COLLECTION</span>
+      </a>
+
+      <article class="universe-card">
+        <h3>SKY GIANTS</h3>
+        <p>
+          Impressive helicopters, aircraft and aerial machines.
+        </p>
+        <span class="status">COLLECTION IN PREPARATION</span>
+      </article>
+
+      <article class="universe-card">
+        <h3>POMPIERS</h3>
+        <p>
+          Vehicles, interventions, uniforms and emergency equipment.
+        </p>
+        <span class="status">COLLECTION IN PREPARATION</span>
+      </article>
+
+      <article class="universe-card">
+        <h3>MOTOS</h3>
+        <p>
+          Sports motorcycles, roadsters, trailing and mythical machines.
+        </p>
+        <span class="status">COLLECTION IN PREPARATION</span>
+      </article>
+
+      <article class="universe-card">
+        <h3>MONUMENTS DE FRANCE</h3>
+        <p>
+          Heritage, emblematic monuments and French landscapes.
+        </p>
+        <span class="status">COLLECTION IN PREPARATION</span>
+      </article>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section class="content-section">
+
+  <div class="wrap">
+
+    <div class="mission">
+
+      <div class="eyebrow">
+        The FBA universe
+      </div>
+
+      <h2>
+        GIVE LIFE TO <span>YOUR SCREENS</span>
+      </h2>
+
+      <p>
+        FBA Wallpapers brings together visual creations around passions, crafts, machines and landscapes. New collections will gradually enrich this universe.
+      </p>
+
+      <div class="mission-actions">
+
+        
+
+        <a class="cta secondary" href="en.html">
+          BACK TO RECEPTION
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+</main>
+
+<footer>
+
+  <div class="wrap">
+
+    <strong>FONDECRANBYALEXIS</strong>
+
+    <div>
+      FBA WALLPAPERS — THE IMAGE COMES TO LIFE.
+    </div>
+
+    <div>
+      © 2026 — All rights reserved.
+    </div>
+
+    <div class="footer-links">
+      <a href="en.html">Home</a>
+      <a href="fba-wallpapers-f1.en.html">Formula 1</a>
+      
+    </div>
+
+  </div>
+
+</footer>
+
+</body>
+</html>

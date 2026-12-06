@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080808">
+  <title>FBA Unusual Trades</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: #080808;
+      color: #eeeeee;
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    header {
+      padding: 22px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #292929;
+      background: #0c0c0c;
+    }
+
+    .brand {
+      color: #fff;
+      font-size: 21px;
+      font-weight: 900;
+      letter-spacing: 2px;
+    }
+
+    .brand span {
+      color: #e32636;
+    }
+
+    nav {
+      display: flex;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: #bbb;
+      font-size: 13px;
+      transition: color .2s;
+    }
+
+    nav a:hover {
+      color: #e32636;
+    }
+
+    .hero {
+      min-height: 440px;
+      padding: 65px 7%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background:
+        radial-gradient(circle at center, #321015 0%, #111 45%, #080808 78%);
+      border-bottom: 1px solid #333;
+    }
+
+    .hero img {
+      width: 180px;
+      max-width: 65%;
+      margin-bottom: 25px;
+      filter: drop-shadow(0 0 18px rgba(227,38,54,.25));
+    }
+
+    .eyebrow {
+      color: #e32636;
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 4px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: clamp(34px, 6vw, 58px);
+      font-weight: 900;
+      text-transform: uppercase;
+      line-height: 1.1;
+      margin-bottom: 18px;
+    }
+
+    h1 span {
+      color: #e32636;
+    }
+
+    .hero p {
+      max-width: 720px;
+      color: #c2c2c2;
+      font-size: 16px;
+    }
+
+    .hero-button {
+      display: inline-block;
+      margin-top: 28px;
+      padding: 13px 25px;
+      border: 1px solid #e32636;
+      color: white;
+      font-weight: bold;
+      letter-spacing: 1px;
+      transition: .2s;
+    }
+
+    .hero-button:hover {
+      background: #e32636;
+    }
+
+    section {
+      padding: 65px 7%;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 38px;
+    }
+
+    .section-title h2 {
+      font-size: clamp(25px, 4vw, 36px);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .section-title h2 span {
+      color: #e32636;
+    }
+
+    .section-title p {
+      color: #999;
+      max-width: 680px;
+      margin: auto;
+    }
+
+    .intro-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .intro-card {
+      background: linear-gradient(145deg, #171717, #0d0d0d);
+      border: 1px solid #303030;
+      padding: 25px;
+      border-top: 3px solid #e32636;
+    }
+
+    .intro-card h3 {
+      color: #fff;
+      margin-bottom: 12px;
+      font-size: 18px;
+    }
+
+    .intro-card p {
+      color: #aaa;
+      font-size: 14px;
+    }
+
+    .jobs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .job-card {
+      background: #121212;
+      border: 1px solid #303030;
+      padding: 25px;
+      min-height: 190px;
+      transition: .25s;
+    }
+
+    .job-card:hover {
+      transform: translateY(-5px);
+      border-color: #e32636;
+    }
+
+    .job-number {
+      color: #e32636;
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+
+    .job-card h3 {
+      color: #fff;
+      font-size: 19px;
+      margin: 12px 0;
+    }
+
+    .job-card p {
+      color: #aaa;
+      font-size: 14px;
+      margin-bottom: 16px;
+    }
+
+    .status {
+      display: inline-block;
+      color: #e32636;
+      border: 1px solid #70202a;
+      padding: 5px 10px;
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    .cta {
+      text-align: center;
+      background: linear-gradient(120deg, #250d11, #111);
+      border-top: 1px solid #492027;
+      border-bottom: 1px solid #492027;
+    }
+
+    .cta h2 {
+      font-size: 30px;
+      margin-bottom: 15px;
+      text-transform: uppercase;
+    }
+
+    .cta h2 span {
+      color: #e32636;
+    }
+
+    .cta p {
+      color: #bbb;
+      max-width: 650px;
+      margin: auto;
+    }
+
+    .cta a {
+      display: inline-block;
+      margin-top: 25px;
+      padding: 13px 25px;
+      background: #e32636;
+      color: white;
+      font-weight: bold;
+    }
+
+    footer {
+      padding: 30px 7%;
+      text-align: center;
+      background: #050505;
+      color: #777;
+      font-size: 12px;
+    }
+
+    footer strong {
+      color: #e32636;
+    }
+
+    @media (max-width: 800px) {
+      header {
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      nav {
+        justify-content: center;
+      }
+
+      .intro-grid,
+      .jobs-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 520px) {
+      .intro-grid,
+      .jobs-grid {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 45px 6%;
+      }
+
+      .hero {
+        padding: 50px 6%;
+      }
+    }
+  </style>
+<link rel="stylesheet" href="fba-nav.css?v=20261128-phase2">
+<script src="fba-nav-en.js?v=20261206-en1" defer></script>
+<link rel="alternate" hreflang="fr" href="metiers-insolites.html"><link rel="alternate" hreflang="en" href="metiers-insolites.en.html"><script src="fba-language.js?v=20261206-en1" defer></script></head>
+
+<body>
+
+  <header class="fba-global-header"><a class="fba-global-brand" href="en.html" aria-label="Accueil FBA">FBA<span>.</span></a></header>
+
+  <main>
+
+    <section class="hero">
+      <img src="https://raw.githubusercontent.com/FondEcranByAlexis/fba-site/main/images/fba-metier-insolite.png" alt="Logo FBA Professions Unusual">
+
+      <div class="eyebrow">FBA TRADES</div>
+
+      <h1>Trades <span>insolites</span></h1>
+
+      <p>
+        Amazing professions, sometimes unknown and often extraordinary. Discover those who work in extraordinary professions.
+      </p>
+
+      <a class="hero-button" href="#professions">
+        DISCOVERING THE TRADES
+      </a>
+    </section>
+
+    <section>
+      <div class="section-title">
+        <h2>Un univers <span>hors du commun</span></h2>
+        <p>
+          Behind each unusual profession are sometimes surprising skills, passion and know-how.
+        </p>
+      </div>
+
+      <div class="intro-grid">
+        <article class="intro-card">
+          <h3>Des professions rares</h3>
+          <p>
+            Little-known activities of the general public, carried out by specialized professionals.
+          </p>
+        </article>
+
+        <article class="intro-card">
+          <h3>Unique knowhow</h3>
+          <p>
+            Specific techniques, experience and sometimes exceptional skills.
+          </p>
+        </article>
+
+        <article class="intro-card">
+          <h3>Des parcours atypiques</h3>
+          <p>
+            Original professional stories and vocations that come out of the ordinary.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section id="professions">
+      <div class="section-title">
+        <h2>Discovering the <span>professions</span></h2>
+        <p>
+          A selection of amazing professions to discover soon in FBA reports.
+        </p>
+      </div>
+
+      <div class="jobs-grid">
+
+        <article class="job-card">
+          <div class="job-number">01 — UNUSUAL OCCUPATION</div>
+          <h3>Extreme Conveyor</h3>
+          <p>Transport of exceptional loads and non-standard operations.</p>
+          <span class="status">TO BE DISCOVERED</span>
+        </article>
+
+        <article class="job-card">
+          <div class="job-number">02 — UNUSUAL TRADE</div>
+          <h3>Plongeur professionnel</h3>
+          <p>Underwater interventions in a variety of environments.</p>
+          <span class="status">TO BE DISCOVERED</span>
+        </article>
+
+        <article class="job-card">
+          <div class="job-number">03 — UNUSUAL TRADE</div>
+          <h3>Deminer</h3>
+          <p>Investigation, identification and neutralization of explosive devices.</p>
+          <span class="status">TO BE DISCOVERED</span>
+        </article>
+
+        <article class="job-card">
+          <div class="job-number">04 — UNUSUAL TRADE</div>
+          <h3>Specialised animal care provider</h3>
+          <p>Care of animals with special needs.</p>
+          <span class="status">TO BE DISCOVERED</span>
+        </article>
+
+        <article class="job-card">
+          <div class="job-number">05 — UNUSUAL TRADE</div>
+          <h3>Cascadeur professionnel</h3>
+          <p>Realization of physical and technical scenes for cinema.</p>
+          <span class="status">TO BE DISCOVERED</span>
+        </article>
+
+        <article class="job-card">
+          <div class="job-number">06 — UNUSUAL OCCUPATION</div>
+          <h3>Professional Speleologist</h3>
+          <p>Exploration and study of underground cavity.</p>
+          <span class="status">TO BE DISCOVERED</span>
+        </article>
+
+        <article class="job-card">
+          <div class="job-number">07 — UNUSUAL TRADE</div>
+          <h3>Testeur de montagnes russes</h3>
+          <p>Monitoring and evaluation of attractions and their performance.</p>
+          <span class="status">TO BE DISCOVERED</span>
+        </article>
+
+        <article class="job-card">
+          <div class="job-number">08 — UNUSUAL TRADE</div>
+          <h3>Special Effects Technician</h3>
+          <p>Creating visual and mechanical effects for the show.</p>
+          <span class="status">TO BE DISCOVERED</span>
+        </article>
+
+        <article class="job-card">
+          <div class="job-number">09 — UNUSUAL TRADE</div>
+          <h3>Gardien de phare</h3>
+          <p>Monitoring and maintenance of marine facilities.</p>
+          <span class="status">TO BE DISCOVERED</span>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="cta">
+      <h2>Each trade has its own <span>histoire</span></h2>
+      <p>
+        FBA highlights women and men who are working in extraordinary professions. Discover their worlds, their missions and their paths.
+      </p>
+      <a href="metiers.en.html">RETURN TO TRADES</a>
+    </section>
+
+  </main>
+
+  <footer>
+    <p><strong>FBA TRADES</strong> — TRADES WHICH MAKE FRANCE.</p>
+    <p>© 2026 FondsEcranByAlexis — All rights reserved.</p>
+  <nav class="fba-footer-nav" aria-label="Liens utiles"><a href="en.html">Accueil FBA</a><a href="en.html#univers">Nos univers</a><a href="fba-gratuit.en.html">Free wallpapers</a></nav></footer>
+
+</body>
+</html>

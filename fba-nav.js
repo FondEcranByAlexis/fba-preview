@@ -75,3 +75,6 @@ function official(){
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',official,{once:true});else official();
 })();
+
+/* Language choice on pages using the shared French menu. */
+(()=>{const t=document.createElement("script");t.src=new URL("fba-language.js?v=20261206-en1",document.currentScript.src).href;document.head.append(t)})();

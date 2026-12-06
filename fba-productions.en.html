@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080808">
+  <meta name="description" content="FBA Productions: audiovisual projects, original creations and productions signed FondEcranByAlexis.">
+  <title>FBA Productions</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #080808;
+      color: #f2f2f2;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    header {
+      padding: 20px;
+      border-bottom: 1px solid #292929;
+      background: #0d0d0d;
+      text-align: center;
+    }
+
+    .brand {
+      color: #fff;
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: 2px;
+    }
+
+    .brand span {
+      color: #e32636;
+    }
+
+    nav {
+      margin-top: 12px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 13px;
+    }
+
+    nav a:hover {
+      color: #e32636;
+    }
+
+    .hero {
+      padding: 65px 20px 55px;
+      text-align: center;
+      background: radial-gradient(ellipse at center, #351014 0%, #111 42%, #080808 75%);
+      border-bottom: 1px solid #292929;
+    }
+
+    .logo {
+      width: min(230px, 65%);
+      height: auto;
+      object-fit: contain;
+      margin-bottom: 25px;
+      filter: drop-shadow(0 0 20px rgba(227, 38, 54, .25));
+    }
+
+    .eyebrow {
+      color: #e32636;
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 4px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: clamp(30px, 7vw, 52px);
+      line-height: 1.1;
+      letter-spacing: 2px;
+      margin-bottom: 18px;
+    }
+
+    h1 span {
+      color: #e32636;
+    }
+
+    .hero p {
+      max-width: 700px;
+      margin: auto;
+      color: #c7c7c7;
+      font-size: 16px;
+    }
+
+    .slogan {
+      margin-top: 25px;
+      color: #aaa;
+      font-size: 13px;
+      letter-spacing: 3px;
+      font-weight: bold;
+    }
+
+    main {
+      max-width: 1150px;
+      margin: auto;
+      padding: 55px 20px;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .section-title h2 {
+      font-size: 27px;
+      margin-bottom: 8px;
+    }
+
+    .section-title h2 span {
+      color: #e32636;
+    }
+
+    .section-title p {
+      color: #999;
+      font-size: 14px;
+    }
+
+    .intro-grid,
+    .universe-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-bottom: 60px;
+    }
+
+    .panel,
+    .universe-card {
+      background: linear-gradient(145deg, #171717, #0e0e0e);
+      border: 1px solid #303030;
+      border-radius: 12px;
+      padding: 24px;
+      transition: .25s ease;
+    }
+
+    .panel:hover,
+    .universe-card:hover {
+      border-color: #e32636;
+      transform: translateY(-4px);
+    }
+
+    .number {
+      color: #e32636;
+      font-size: 25px;
+      font-weight: 900;
+      margin-bottom: 12px;
+    }
+
+    .panel h3,
+    .universe-card h3 {
+      font-size: 17px;
+      margin-bottom: 10px;
+    }
+
+    .panel p,
+    .universe-card p {
+      color: #aaa;
+      font-size: 14px;
+    }
+
+    .universe-card {
+      min-height: 155px;
+    }
+
+    .status {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 5px 9px;
+      border: 1px solid #713039;
+      border-radius: 20px;
+      color: #ed7c86;
+      font-size: 10px;
+      letter-spacing: 1px;
+    }
+
+    .mission {
+      padding: 40px 25px;
+      text-align: center;
+      border: 1px solid #64232b;
+      border-radius: 14px;
+      background: radial-gradient(ellipse at center, #291014, #101010 75%);
+    }
+
+    .mission h2 {
+      font-size: 26px;
+      margin-bottom: 15px;
+    }
+
+    .mission h2 span {
+      color: #e32636;
+    }
+
+    .mission p {
+      max-width: 700px;
+      margin: auto;
+      color: #bbb;
+    }
+
+    .back {
+      display: inline-block;
+      margin-top: 25px;
+      padding: 12px 22px;
+      border: 1px solid #e32636;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: bold;
+      transition: .2s;
+    }
+
+    .back:hover {
+      background: #e32636;
+    }
+
+    footer {
+      border-top: 1px solid #292929;
+      padding: 25px 15px;
+      text-align: center;
+      color: #777;
+      font-size: 12px;
+    }
+
+    footer strong {
+      color: #ddd;
+    }
+
+    @media (max-width: 750px) {
+      .intro-grid,
+      .universe-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .intro-grid,
+      .universe-grid {
+        grid-template-columns: 1fr;
+      }
+
+      nav {
+        gap: 12px;
+      }
+
+      main {
+        padding: 40px 16px;
+      }
+    }
+  
+/* Desktop width aligned with FBA Studio; mobile layout unchanged. */
+@media (min-width: 801px) {
+  main {
+    max-width: none;
+    padding-left: 7%;
+    padding-right: 7%;
+  }
+  .intro-grid,
+  .universe-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+</style>
+<link rel="stylesheet" href="fba-nav.css?v=20261128-phase2">
+<script src="fba-nav-en.js?v=20261206-en1" defer></script>
+<link rel="alternate" hreflang="fr" href="fba-productions.html"><link rel="alternate" hreflang="en" href="fba-productions.en.html"><script src="fba-language.js?v=20261206-en1" defer></script></head>
+
+<body>
+
+<header class="fba-global-header"><a class="fba-global-brand" href="en.html" aria-label="Accueil FBA">FBA<span>.</span></a></header>
+
+<section class="hero">
+  <img class="logo" src="https://raw.githubusercontent.com/FondEcranByAlexis/fba-site/main/images/fba-productions.png" alt="Logo FBA Productions">
+
+  <div class="eyebrow">THE UNIVERSE OF CREATION</div>
+  <h1>FBA <span>PRODUCTIONS</span></h1>
+
+  <p>
+    To imagine, design and produce original content. FBA Productions gives life to audiovisual projects and creations that tell stories.
+  </p>
+
+  <div class="slogan">THE IMAGE IS COMING TO LIFE.</div>
+</section>
+
+<main>
+
+  <div class="section-title">
+    <h2>FROM THE IDEA TO <span>PRODUCTION</span></h2>
+    <p>A universe dedicated to the creation and realization of projects.</p>
+  </div>
+
+  <section class="intro-grid">
+
+    <article class="panel">
+      <div class="number">01</div>
+      <h3>Imaginer</h3>
+      <p>Develop original concepts, ideas and creative projects.</p>
+    </article>
+
+    <article class="panel">
+      <div class="number">02</div>
+      <h3>Realize</h3>
+      <p>Preparing, organizing and implementing audiovisual productions.</p>
+    </article>
+
+    <article class="panel">
+      <div class="number">03</div>
+      <h3>Partager</h3>
+      <p>Disseminating content that highlights passions, trades and stories.</p>
+    </article>
+
+  </section>
+
+  <div class="section-title">
+    <h2>NOS <span>DOMAINES DE PRODUCTION</span></h2>
+    <p>The different formats that FBA Productions wants to develop.</p>
+  </div>
+
+  <section class="universe-grid">
+
+    <article class="universe-card">
+      <h3>Video productions</h3>
+      <p>Design and production of original and immersive videos.</p>
+      <span class="status">CONTENT TO BE DEVELOPED</span>
+    </article>
+
+    <article class="universe-card">
+      <h3>Documentaries</h3>
+      <p>Stories, discoveries and subjects told in images.</p>
+      <span class="status">CONTENT TO BE DEVELOPED</span>
+    </article>
+
+    <article class="universe-card">
+      <h3>Series and formats</h3>
+      <p>Creation of recurring audiovisual concepts and formats.</p>
+      <span class="status">CONTENT TO BE DEVELOPED</span>
+    </article>
+
+    <article class="universe-card">
+      <h3>Interviews</h3>
+      <p>Meetings and testimonies around personalities, trades and passions.</p>
+      <span class="status">CONTENT TO BE DEVELOPED</span>
+    </article>
+
+    <article class="universe-card">
+      <h3>Digital content</h3>
+      <p>Creations adapted to social platforms and networks.</p>
+      <span class="status">CONTENT TO BE DEVELOPED</span>
+    </article>
+
+    <article class="universe-card">
+      <h3>Creative projects</h3>
+      <p>Visual experiments, original concepts and collaborations.</p>
+      <span class="status">CONTENT TO BE DEVELOPED</span>
+    </article>
+
+    <article class="universe-card">
+      <h3>🎞️ Montage et postproduction</h3>
+      <p>Assembly, rhythm, graphic dressing and finishing of productions.</p>
+      <span class="status">CONTENT TO BE DEVELOPED</span>
+    </article>
+
+    <article class="universe-card">
+      <h3>Sound identity</h3>
+      <p>Ambiances, voices, sounds and sound universes for projects.</p>
+      <span class="status">CONTENT TO BE DEVELOPED</span>
+    </article>
+
+    <article class="universe-card">
+      <h3>Collaborations</h3>
+      <p>Development of projects with creators and partners.</p>
+      <span class="status">CONTENT TO BE DEVELOPED</span>
+    </article>
+
+  </section>
+
+  <section class="mission">
+    <h2>CREATE. PRODUCE. <span>TELL ME.</span></h2>
+    <p>
+      FBA Productions aims to develop original audiovisual content, enhance stories and discover worlds that deserve to be highlighted.
+    </p>
+
+    <a class="back" href="en.html">BACK TO RECEPTION</a>
+  </section>
+
+</main>
+
+<footer>
+  <strong>FONDECRANBYALEXIS</strong><br>
+  FBA PRODUCTIONS — THE IMAGE COMES TO LIFE.<br>
+  © 2026 — All rights reserved.
+<nav class="fba-footer-nav" aria-label="Liens utiles"><a href="en.html">Accueil FBA</a><a href="en.html#univers">Nos univers</a><a href="fba-gratuit.en.html">Free wallpapers</a></nav></footer>
+
+</body>
+</html>

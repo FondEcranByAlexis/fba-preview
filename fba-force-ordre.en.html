@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080808">
+
+  <title>FBA Force of the Order</title>
+
+  <meta name="description" content="FBA Force of the Order: Discover the trades, units, vehicles, equipment and professionals of the security forces.">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #080808;
+      color: #eee;
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    header {
+      padding: 20px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 18px;
+      background: #0b0b0b;
+      border-bottom: 1px solid #292929;
+    }
+
+    .brand {
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: 2px;
+    }
+
+    .brand span {
+      color: #e32636;
+    }
+
+    nav {
+      display: flex;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: #bbb;
+      font-size: 13px;
+      transition: .2s;
+    }
+
+    nav a:hover {
+      color: #e32636;
+    }
+
+    .hero {
+      min-height: 570px;
+      padding: 70px 7%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background:
+        linear-gradient(rgba(0,0,0,.45), rgba(0,0,0,.88)),
+        radial-gradient(circle at center, #54151d, #111 55%, #050505);
+      border-bottom: 1px solid #3b2023;
+    }
+
+    .hero img {
+      width: 190px;
+      max-width: 65%;
+      margin-bottom: 25px;
+      filter: drop-shadow(0 0 20px rgba(227,38,54,.3));
+    }
+
+    .eyebrow {
+      color: #e32636;
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 5px;
+      margin-bottom: 15px;
+    }
+
+    h1 {
+      font-size: clamp(38px, 7vw, 72px);
+      font-weight: 900;
+      text-transform: uppercase;
+      line-height: 1.05;
+      margin-bottom: 22px;
+    }
+
+    h1 span {
+      color: #e32636;
+    }
+
+    .hero p {
+      max-width: 750px;
+      color: #ccc;
+      font-size: 17px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 32px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 13px 24px;
+      border: 1px solid #e32636;
+      color: white;
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      transition: .25s;
+    }
+
+    .btn.primary {
+      background: #e32636;
+    }
+
+    .btn:hover {
+      background: #fff;
+      border-color: #fff;
+      color: #111;
+    }
+
+    section {
+      padding: 75px 7%;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 42px;
+    }
+
+    .section-title .eyebrow {
+      margin-bottom: 8px;
+    }
+
+    .section-title h2 {
+      font-size: clamp(27px, 4vw, 39px);
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .section-title h2 span {
+      color: #e32636;
+    }
+
+    .section-title p {
+      color: #999;
+      max-width: 700px;
+      margin: auto;
+    }
+
+    .intro-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .intro-card {
+      background: linear-gradient(145deg, #191919, #0d0d0d);
+      border: 1px solid #303030;
+      border-top: 3px solid #e32636;
+      padding: 28px;
+    }
+
+    .intro-card h3 {
+      margin-bottom: 12px;
+      font-size: 19px;
+    }
+
+    .intro-card p {
+      color: #aaa;
+      font-size: 14px;
+    }
+
+    .universe {
+      background: #0d0d0d;
+      border-top: 1px solid #222;
+      border-bottom: 1px solid #222;
+    }
+
+    .universe-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .universe-card {
+      min-height: 220px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      background: linear-gradient(145deg, #1d1d1d, #101010);
+      border: 1px solid #333;
+      transition: .25s;
+    }
+
+    .universe-card:hover {
+      transform: translateY(-5px);
+      border-color: #e32636;
+    }
+
+    .card-number {
+      color: #e32636;
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 3px;
+      margin-bottom: 12px;
+    }
+
+    .universe-card h3 {
+      font-size: 21px;
+      margin-bottom: 10px;
+    }
+
+    .universe-card p {
+      color: #aaa;
+      font-size: 14px;
+    }
+
+    .status {
+      display: inline-block;
+      align-self: flex-start;
+      margin-top: 18px;
+      padding: 5px 10px;
+      border: 1px solid #70202a;
+      color: #e32636;
+      font-size: 10px;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    .mission {
+      text-align: center;
+      background: linear-gradient(120deg, #260d11, #101010);
+      border-top: 1px solid #492027;
+      border-bottom: 1px solid #492027;
+    }
+
+    .mission h2 {
+      font-size: clamp(27px, 4vw, 38px);
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .mission h2 span {
+      color: #e32636;
+    }
+
+    .mission p {
+      max-width: 750px;
+      margin: auto;
+      color: #ccc;
+    }
+
+    .mission .btn {
+      margin-top: 27px;
+    }
+
+    footer {
+      padding: 35px 7%;
+      text-align: center;
+      background: #050505;
+      color: #777;
+      font-size: 12px;
+    }
+
+    footer strong {
+      color: #e32636;
+    }
+
+    footer a {
+      color: #aaa;
+    }
+
+    @media (max-width: 800px) {
+      header {
+        justify-content: center;
+        text-align: center;
+      }
+
+      nav {
+        justify-content: center;
+      }
+
+      .intro-grid,
+      .universe-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 520px) {
+      .intro-grid,
+      .universe-grid {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 50px 6%;
+      }
+
+      .hero {
+        min-height: 500px;
+        padding: 50px 6%;
+      }
+
+      .hero p {
+        font-size: 15px;
+      }
+    }
+  </style>
+<link rel="stylesheet" href="fba-nav.css?v=20261128-phase2">
+<script src="fba-nav-en.js?v=20261206-en1" defer></script>
+<link rel="alternate" hreflang="fr" href="fba-force-ordre.html"><link rel="alternate" hreflang="en" href="fba-force-ordre.en.html"><script src="fba-language.js?v=20261206-en1" defer></script></head>
+
+<body>
+
+  <header class="fba-global-header"><a class="fba-global-brand" href="en.html" aria-label="Accueil FBA">FBA<span>.</span></a></header>
+
+  <main>
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+      <img src="https://raw.githubusercontent.com/FondEcranByAlexis/fba-site/main/images/fba-force-ordre.png" alt="Official logo FBA Force of the Order">
+
+      <div class="eyebrow">FONDECRANBYALEXIS PRESENTS</div>
+
+      <h1>FBA <span>LAW ENFORCEMENT</span></h1>
+
+      <p>
+        In the service of the security and protection of the population. Discover the women and men who watch over our daily lives, their missions, their units and their equipment.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#univers" class="btn primary">
+          EXPLORING THE UNIVERSE
+        </a>
+
+        <a href="#mission" class="btn">
+          DISCOVER FBA FORCE OF ORDER
+        </a>
+      </div>
+
+    </section>
+
+    <!-- PRESENTATION -->
+
+    <section>
+
+      <div class="section-title">
+        <div class="eyebrow">NOTRE UNIVERS</div>
+        <h2>Protecting and <span>servir</span></h2>
+
+        <p>
+          FBA Force of the Order highlights the institutions, units and professionals that contribute to the safety of all.
+        </p>
+      </div>
+
+      <div class="intro-grid">
+
+        <article class="intro-card">
+          <h3>Security forces</h3>
+          <p>
+            National police, gendarmerie, municipal police and other specialized services.
+          </p>
+        </article>
+
+        <article class="intro-card">
+          <h3>Operational resources</h3>
+          <p>
+            Vehicles, equipment, technologies and equipment mobilized for security missions.
+          </p>
+        </article>
+
+        <article class="intro-card">
+          <h3>Les femmes et les hommes</h3>
+          <p>
+            Discover the career paths, skills and commitments of professionals in the field.
+          </p>
+        </article>
+
+      </div>
+
+    </section>
+
+    <!-- RUBRIQUES -->
+
+    <section class="universe" id="univers">
+
+      <div class="section-title">
+        <div class="eyebrow">EXPLORE FBA FORCE OF ORDER</div>
+        <h2>Nos <span>rubriques</span></h2>
+
+        <p>
+          Several spaces to discover the different facets of the security forces.
+        </p>
+      </div>
+
+      <div class="universe-grid">
+
+        <article class="universe-card">
+          <div class="card-number">01 — INSTITUTIONS</div>
+          <h3>Police nationale</h3>
+          <p>
+            The missions, services and various directorates of the National Police.
+          </p>
+          <span class="status">CONTENT TO BE DEVELOPED</span>
+        </article>
+
+        <article class="universe-card">
+          <div class="card-number">02 — GENDARMERIE</div>
+          <h3>Gendarmerie nationale</h3>
+          <p>
+            A military force for the security and protection of citizens.
+          </p>
+          <span class="status">CONTENT TO BE DEVELOPED</span>
+        </article>
+
+        <article class="universe-card">
+          <div class="card-number">03 — UNITS</div>
+          <h3>Specialized units</h3>
+          <p>
+            Discover the intervention units and specialized services.
+          </p>
+          <span class="status">CONTENT TO BE DEVELOPED</span>
+        </article>
+
+        <article class="universe-card">
+          <div class="card-number">04 — FIELD</div>
+          <h3>Interventions et missions</h3>
+          <p>
+            Understand security, prevention and response missions.
+          </p>
+          <span class="status">CONTENT TO BE DEVELOPED</span>
+        </article>
+
+        <article class="universe-card">
+          <div class="card-number">05 — EQUIPMENT</div>
+          <h3>Vehicles and equipment</h3>
+          <p>
+            Intervention vehicles, protective devices and professional equipment.
+          </p>
+          <span class="status">CONTENT TO BE DEVELOPED</span>
+        </article>
+
+        <article class="universe-card">
+          <div class="card-number">06 — REPORTS</div>
+          <h3>Reports and discoveries</h3>
+          <p>
+            Meetings, presentations and discoveries of security trades.
+          </p>
+          <span class="status">CONTENT TO BE DEVELOPED</span>
+        </article>
+
+        <article class="universe-card">
+          <div class="card-number">07 — COLLECTIONS</div>
+          <h3>Wallpapers</h3>
+          <p>
+            Find visuals on security forces, units and vehicles.
+          </p>
+          <span class="status">CONTENT TO BE DEVELOPED</span>
+        </article>
+
+      </div>
+
+    </section>
+
+    <!-- MISSION -->
+
+    <section class="mission" id="mission">
+
+      <div class="eyebrow">THE MIND FBA FORCE OF ORDER</div>
+
+      <h2>Comprendre et <span>valoriser</span></h2>
+
+      <p>
+        Behind every uniform, vehicle and mission, there are women and men, responsibilities and skills. FBA Force of the Order wants to discover this universe and highlight the professionals who contribute to our safety.
+      </p>
+
+      <a href="metiers.en.html" class="btn">
+        DISCOVER THE TRADES
+      </a>
+
+    </section>
+
+  </main>
+
+  <footer>
+
+    <p>
+      <strong>FBA FORCE OF ORDER</strong> — IN THE SERVICE OF SECURITY.
+    </p>
+
+    <p>
+      <a href="en.html">Accueil FBA</a>
+      |
+      <a href="metiers.en.html">FBA Trades</a>
+    </p>
+
+    <p>
+      © 2026 FondsEcranByAlexis — All rights reserved.
+    </p>
+
+  <nav class="fba-footer-nav" aria-label="Liens utiles"><a href="en.html">Accueil FBA</a><a href="en.html#univers">Nos univers</a><a href="fba-gratuit.en.html">Free wallpapers</a></nav></footer>
+
+</body>
+</html>
