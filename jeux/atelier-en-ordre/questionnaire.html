@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ton avis sur Atelier en ordre · FBA Games</title>
+<link rel="stylesheet" href="./questionnaire.css">
+<script src="./questionnaire.js" defer></script>
+</head>
+<body>
+<main>
+<header>
+<p class="tag">FBA GAMES · ATELIER EN ORDRE</p>
+<h1>Qu’est-ce qu’on améliore ?</h1>
+<p>Ton avis aide à préparer le jeu complet. Ça prend environ une minute.</p>
+</header>
+<noscript><p>Active JavaScript pour préparer ton message.</p></noscript>
+<form id="survey" method="post">
+<fieldset><legend>Comment as-tu trouvé la démo ? <span class="optional">(facultatif)</span></legend>
+<div class="rating">
+<label><input name="rating" type="radio" value="1/5 · Pas du tout aimé"> 1</label>
+<label><input name="rating" type="radio" value="2/5"> 2</label>
+<label><input name="rating" type="radio" value="3/5"> 3</label>
+<label><input name="rating" type="radio" value="4/5"> 4</label>
+<label><input name="rating" type="radio" value="5/5 · Beaucoup aimé"> 5</label>
+</div>
+<p class="scale"><span>Pas du tout aimé</span><span>Beaucoup aimé</span></p>
+</fieldset>
+<div class="field"><label for="topic">À améliorer en priorité <span class="optional">(facultatif)</span></label>
+<select id="topic" name="topic">
+<option value="">Choisir un sujet</option>
+<option>Commandes et maniabilité</option><option>Visuels et lisibilité des objets</option>
+<option>Tutoriel et difficulté</option><option>Variété des niveaux ou des objets</option>
+<option>Fluidité ou bug</option><option>Autre</option>
+</select></div>
+<div class="field"><label for="idea">Ton idée, en quelques mots</label>
+<p class="hint" id="idea-hint">Un exemple aide beaucoup : dans quel niveau et qu’aurais-tu aimé pouvoir faire ? N’ajoute pas de données personnelles.</p>
+<textarea id="idea" name="idea" maxlength="700" rows="4" placeholder="J’aimerais…" aria-describedby="idea-hint"></textarea>
+</div>
+<p class="notice">Rien n’est envoyé automatiquement. Le bouton prépare un e-mail pour FBA ; c’est toi qui l’envoies. Ton adresse d’expédition sera visible si tu envoies l’e-mail.</p>
+<div class="actions"><button type="submit" disabled>Préparer l’e-mail</button><button type="button" class="secondary" id="copy" disabled>Copier mes réponses</button></div>
+<p id="status" role="status" aria-live="polite"></p>
+<div id="fallback" hidden><label for="fallback-text">Message à copier</label><textarea id="fallback-text" rows="7" readonly></textarea></div>
+</form>
+<footer><a href="./rangement.html?niveau=5">Retour au jeu</a><a href="./">Accueil de la démo</a></footer>
+</main>
+</body></html>

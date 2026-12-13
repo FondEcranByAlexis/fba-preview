@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atelier en ordre · Démo gratuite sur navigateur PC</title>
+<meta name="description" content="Joue gratuitement à Atelier en ordre, un jeu FBA Games sur navigateur PC, sans compte ni installation.">
+<link rel="stylesheet" href="./accueil.css">
+</head>
+<body>
+<main class="home">
+  <div class="topline"><span>FBA GAMES</span><span>DÉMO GRATUITE · NAVIGATEUR PC</span></div>
+  <section class="intro" aria-labelledby="titre">
+    <h1 id="titre"><img src="./logo-atelier.webp" alt="Atelier en ordre" width="1080" height="432" fetchpriority="high"></h1>
+    <p class="baseline">Un objet à la fois.</p>
+    <p>Remets chaque chose à sa place. Du tutoriel jusqu’à l’Épicerie, six espaces à ranger à ton rythme. Joue sans compte ni installation.</p>
+    <p><strong>Jeu sur navigateur PC uniquement. Non compatible avec Android.</strong></p>
+    <div class="actions">
+      <a class="cta" id="start" href="./rangement.html?niveau=0">Jouer au tutoriel</a>
+      <a id="archives" href="./rangement.html?niveau=0&amp;sauvegardes=1">Sauvegardes</a>
+      <button type="button" data-open-help>Commandes</button>
+    </div>
+    <p class="save-hint" id="save-hint">Ta progression est enregistrée dans ce navigateur. Elle ne suit pas automatiquement si tu changes d’appareil ou de site.</p>
+  </section>
+  <footer>
+    <span>Fond d’écran by Alexis · <a href="../../fba-games.html">Retour à FBA Games</a></span>
+    <button type="button" data-sound aria-pressed="false">Activer la musique</button>
+    <button type="button" data-open-credits>Crédits</button>
+  </footer>
+</main>
+<dialog id="help-box" aria-labelledby="help-title"><h2 id="help-title">Commandes PC</h2><dl><div><dt>ZQSD</dt><dd>Se déplacer</dd></div><div><dt>← → et Page ↑ / ↓</dt><dd>Tourner et lever ou baisser la vue sans souris</dd></div><div><dt>E ou clic gauche</dt><dd>Ramasser et déposer</dd></div><div><dt>P</dt><dd>Mettre en pause ou reprendre</dd></div><div><dt>X</dt><dd>Activer ou quitter le plein écran</dd></div><div><dt>M</dt><dd>Ouvrir le menu de jeu</dd></div><div><dt>F</dt><dd>Activer ou libérer la souris</dd></div></dl><form method="dialog"><button>Fermer</button></form></dialog>
+<dialog id="credits-box" class="rank-dialog" aria-labelledby="credits-title">
+<h2 id="credits-title">Crédits</h2>
+<p><strong>Atelier en ordre</strong><br>Un jeu d’Alexis Brenet Hermann · FBA Games.</p>
+<p><strong>Musique d’ambiance : « Établi du soir »</strong><br>Composition et synthèse originales générées avec Stessye (OpenAI) pour le jeu. Aucun morceau ni échantillon tiers utilisé.</p>
+<p><strong>Visuels</strong><br>Logo et illustration d’accueil créés pour Atelier en ordre avec OpenAI. L’illustration d’accueil n’est pas une capture du jeu.</p>
+<form method="dialog"><button>Fermer</button></form>
+</dialog>
+
+<script src="./accueil.js" defer></script><script src="./media-ui.js" defer></script>
+</body></html>
