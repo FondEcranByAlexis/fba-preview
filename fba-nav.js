@@ -54,7 +54,7 @@ start();
 
 /* FBA — mode public sans commerce. Les anciennes pages sont conservées en sauvegarde. */
 (()=>{'use strict';
-const free=/\/(?:fba-gratuit|fba-avent-2026)\.html$/.test(location.pathname);
+const free=/\/(?:fba-gratuit|fba-avent-2026|fba-nouveautes(?:-[a-z0-9]+(?:-[a-z0-9]+)*)?)(?:\.en)?\.html$/.test(location.pathname);
 const commercialPath=/(?:^|\/)(?:boutique|panier|commande|paiement|editions-limitees)\.html(?:[?#]|$)/i;
 const commercialLabel=/^(?:acheter|ajouter au panier|voir le panier|ouvrir le panier|mon panier|retour à la boutique|découvrir la boutique|boutique|passer commande|payer)(?:\b|$)/i;
 function blocked(el){const href=el.getAttribute('href')||'',label=(el.textContent||'').trim().replace(/^←\s*/,'');return commercialPath.test(href)||/payhip\.com/i.test(href)||commercialLabel.test(label)||el.matches('[data-fba-add],[data-fba-cart-open]')||(!free&&(el.hasAttribute('download')||/^télécharger(?:\s|$)/i.test(label)));}
@@ -77,4 +77,4 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 
 /* Language choice on pages using the shared French menu. */
-(()=>{const t=document.createElement("script");t.src=new URL("fba-language.js?v=20261206-en1",document.currentScript.src).href;document.head.append(t)})();
+(()=>{const t=document.createElement("script");t.src=new URL("fba-language.js?v=20261213-nouveautes",document.currentScript.src).href;document.head.append(t)})();
