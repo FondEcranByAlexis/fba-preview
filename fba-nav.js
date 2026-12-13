@@ -25,7 +25,7 @@ const label=document.createElement('label');label.htmlFor='fbaNavSearch';label.t
 const search=document.createElement('input');search.id='fbaNavSearch';search.type='search';search.placeholder='Collections, pilotes, jeux…';drawer.append(search);
 const root=document.createElement('div');drawer.append(root);
 function addLink(parent,text,url){if(!url){const p=document.createElement('p');p.className='fba-nav-pending';p.textContent=text;parent.append(p);return;}const a=document.createElement('a');a.href=url;a.textContent=text;if(new URL(a.href).pathname===location.pathname&&!a.hash)a.setAttribute('aria-current','page');parent.append(a);}
-addLink(root,'Accueil','index.html');addLink(root,'Fonds d’écran gratuits','fba-gratuit.html');addLink(root,'Tous nos univers','index.html#univers');
+addLink(root,'Accueil','index.html');addLink(root,'Nouveautés','fba-nouveautes.html');addLink(root,'Fonds d’écran gratuits','fba-gratuit.html');addLink(root,'Tous nos univers','index.html#univers');
 function addGroup(parent,group,nested=false){const details=document.createElement('details');if(nested)details.className='fba-nav-subgroup';const summary=document.createElement('summary');summary.textContent=group.title;details.append(summary);for(const entry of group.links){if(Array.isArray(entry))addLink(details,entry[0],entry[1]);else addGroup(details,entry,true);}parent.append(details);}
 for(const section of sections)addGroup(root,section);
 addLink(root,'À propos','index.html#apropos');addLink(root,'Contact','index.html#contact');

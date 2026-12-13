@@ -1,0 +1,3 @@
+# Nouveautés FBA
+
+À chaque publication sur le site, ajouter la même carte datée à `fba-nouveautes.html` et à `fba-nouveautes.en.html`. La date ISO dans l’élément `time` est la date réelle de mise en ligne, heure de Paris. Les univers sont `games`, `stars`, `free` et `reportage`. Réutiliser la structure des cartes existantes et pointer vers la page déjà en ligne. Ne pas ajouter de contenus privés, de sorties anticipées ni d’images non validées. Les visiteurs peuvent filtrer sur 7 ou 30 jours ; un contenu plus ancien reste accessible dans son univers. Les liens des anciens fonds d’écran ne changent pas.
