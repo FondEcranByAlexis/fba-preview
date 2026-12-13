@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480">
+<defs><radialGradient id="warm" cx="73%" cy="37%" r="75%"><stop stop-color="#885637"/><stop offset=".62" stop-color="#362025"/><stop offset="1" stop-color="#141019"/></radialGradient><linearGradient id="line" x2="1" y2="1"><stop stop-color="#f8d2a4"/><stop offset="1" stop-color="#7f533e"/></linearGradient></defs>
+<rect width="640" height="480" fill="url(#warm)"/><circle cx="465" cy="205" r="141" fill="none" stroke="#fdc690" stroke-opacity=".23"/><circle cx="465" cy="205" r="166" fill="none" stroke="#fdc690" stroke-opacity=".12"/>
+<path d="M470 99c67 63 86 103 86 143a86 86 0 0 1-172 0c0-37 25-88 86-143z" fill="#ffe1ba" fill-opacity=".09" stroke="url(#line)" stroke-width="2"/>
+<path d="M59 112h93" stroke="#f8c995" stroke-width="3"/><text x="58" y="156" fill="#f3c8a9" font-family="system-ui,sans-serif" font-size="21" font-weight="600" letter-spacing="5">FBA STARS</text>
+<text x="55" y="261" fill="#fff2db" font-family="Georgia,serif" font-size="76" font-weight="bold">TATE 01</text>
+<text x="59" y="316" fill="#ffe1bc" font-family="system-ui,sans-serif" font-size="20" letter-spacing="4">EAU DE PARFUM</text></svg>
