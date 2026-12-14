@@ -70,6 +70,21 @@ kbd{font:600 11px system-ui;color:#ebf4eb;border:1px solid #56695a;padding:2px 6
 .touch{display:none;align-items:center;gap:5px}.touch button{padding:5px 8px;min-width:36px;font-size:15px}.keys{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;color:var(--dim)}
 .complete{position:absolute;inset:0;display:grid;place-items:center;background:rgba(16,28,21,.71);padding:18px;text-align:center}.complete[hidden]{display:none}
 .complete article{background:#1b3025;border:1px solid #89b585;border-radius:19px;padding:26px;box-shadow:0 10px 45px #0f2019}.complete h2{font-size:36px;margin:6px 0}.complete p{margin-bottom:16px}.complete .completion-time{font-size:clamp(1.05rem,3vw,1.35rem);font-weight:750;color:#cbe9b2;margin:12px 0 0;font-variant-numeric:tabular-nums}
+#complete[data-demo-finale]{background:rgba(9,24,17,.88);overflow:auto;padding:clamp(8px,2.4vmin,22px)}
+#complete[data-demo-finale] article{width:min(100%,36rem);background:radial-gradient(ellipse at 50% 0,#294936,#17291f 72%);border:1px solid #a9d494;padding:clamp(12px,3vmin,30px);box-shadow:0 12px 46px #0e2018}
+#complete[data-demo-finale] h2{color:#f2fae9;font-size:clamp(1.7rem,5vw,2.6rem);line-height:1.04;margin:6px 0 10px}
+#complete[data-demo-finale] .subheading{color:#b6e4a6;letter-spacing:.13em}
+#complete[data-demo-finale] #complete-note{font-size:.92rem;margin:10px 0}
+#demo-ending-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:12px 0;text-align:left}
+#demo-ending-summary[hidden],#demo-finish-home[hidden]{display:none}
+#demo-ending-summary>div{background:#12261b;border:1px solid #546d54;border-radius:10px;padding:8px 10px;overflow-wrap:anywhere}
+#demo-ending-summary dt{font-size:.74rem;color:#c2d5bf}
+#demo-ending-summary dd{margin:2px 0 0;font-size:clamp(.85rem,2.5vw,1.12rem);color:#e4f4d8;font-weight:750;font-variant-numeric:tabular-nums}
+#complete[data-demo-finale] .completion-time{font-size:.78rem;margin:6px 0 14px;color:#c2d5bf;font-weight:600}
+#complete[data-demo-finale] .finish-actions{gap:7px}
+#complete[data-demo-finale] .finish-actions a,#complete[data-demo-finale] .finish-actions button{min-height:44px;display:inline-grid;place-items:center;font-size:.81rem;padding:6px 10px}
+#complete[data-demo-finale] .finish-actions [hidden]{display:none}
+#demo-feedback{background:#c7e9ae;border-color:#c7e9ae;color:#182715;font-weight:750}#demo-feedback:hover{background:#d6ffc4}
 .finish-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.stage-link{display:inline-block;border:1px solid #769a71;border-radius:10px;padding:7px 12px;color:#ddffce;text-decoration:none;text-align:center}.stage-link[hidden]{display:none}.stage-link:hover{background:#30483a}.stage-link:focus-visible{outline:2px solid var(--accent)}.summary{font-size:.82rem;margin-top:8px}footer{padding-top:12px;color:#a6b8a9;font-size:11px;letter-spacing:.07em;text-transform:uppercase}
 @media(max-width:850px){.layout{grid-template-columns:minmax(0,1fr) 192px;gap:9px}aside{padding:12px}} 
 @media(max-width:680px){header{margin-bottom:11px}.layout{grid-template-columns:1fr}.viewport{height:clamp(318px,62vh,625px);height:clamp(318px,62dvh,625px)}aside{gap:7px;display:grid;grid-template-columns:1fr auto}.rows{grid-column:span 2;display:flex;flex-wrap:wrap}.row{flex:1;white-space:nowrap}.rules{display:none}.reset{align-self:center}.subheading{font-size:9px}h2{margin:3px 0;font-size:17px}progress{margin-top:5px}.badge{display:none}.keys{display:none}.touch{display:flex}.hint{bottom:8px}.controls{gap:6px}}
@@ -131,7 +146,13 @@ kbd{font:600 11px system-ui;color:#ebf4eb;border:1px solid #56695a;padding:2px 6
 <section class="inventory" id="portable-inventory" aria-labelledby="inventory-title" hidden>
 <div class="inventory-head"><h2 id="inventory-title">Inventaire</h2><button type="button" id="inventory-close">Fermer</button></div>
 <p id="inventory-empty">Tu ne portes aucun objet.</p><ul id="inventory-list"></ul></section>
-<div class="complete" id="complete" hidden><article><div class="subheading" id="complete-score">25 / 25 · Tutoriel terminé</div><h2 id="complete-title">Atelier impeccable !</h2><p id="complete-time" class="completion-time" hidden></p><p id="complete-note">Tout est à sa place.</p><div class="finish-actions"><a class="stage-link" href="./questionnaire.html" id="demo-feedback" hidden>Donner mon avis (facultatif)</a><button class="primary" data-reset>Rejouer</button><button type="button" data-open-rank>Meilleurs temps</button><a class="stage-link" href="?niveau=1" id="next-stage" hidden>Jouer à la petite chambre</a></div></article></div>
+<div class="complete" id="complete" role="region" aria-labelledby="complete-title" hidden><article>
+<div class="subheading" id="complete-score">25 / 25 · Tutoriel terminé</div>
+<h2 id="complete-title" tabindex="-1">Atelier impeccable !</h2>
+<p id="complete-note">Tout est à sa place.</p>
+<dl id="demo-ending-summary" hidden><div><dt>Temps total · 6 étapes</dt><dd id="demo-ending-total"></dd></div><div><dt>Produits rangés à l’Épicerie</dt><dd id="demo-ending-count"></dd></div></dl>
+<p id="complete-time" class="completion-time" hidden></p>
+<div class="finish-actions"><a class="stage-link" href="./questionnaire.html" id="demo-feedback" hidden>Donner mon avis (facultatif)</a><button class="primary" data-reset>Rejouer</button><button type="button" data-open-rank>Meilleurs temps</button><a class="stage-link" href="./" id="demo-finish-home" hidden>Accueil de la démo</a><a class="stage-link" href="?niveau=1" id="next-stage" hidden>Jouer à la petite chambre</a></div></article></div>
 <div class="complete pause-screen" id="pause-screen" aria-labelledby="pause-heading" hidden><article><h2 id="pause-heading">Partie en pause</h2><p id="pause-time"></p><p id="pause-recap" hidden></p><button class="primary" type="button" id="pause-resume">Reprendre</button> <button type="button" id="pause-guide" hidden>Reprendre et repérer le rayon</button> <button type="button" id="pause-menu" aria-haspopup="dialog" aria-controls="game-menu">Menu · M</button></article></div>
 </div>
 <div class="controls">
@@ -532,11 +553,27 @@ function setManualPause(active){
  announce.textContent=active?'Partie en pause.':'Partie reprise.';
  if(active)get('pause-resume').focus();else canvas.focus({preventScroll:true});
 }
+function finishedDemoTime(){
+ const previous=LEVELS.slice(0,5).map(level=>{
+   const saved=readJSON(level.key), count=level.copies*level.types.length;
+   if(!Array.isArray(saved?.sorted)||new Set(saved.sorted).size!==count||saved.partialTime===true||!Number.isSafeInteger(saved.elapsedMs)||saved.elapsedMs<0)return null;
+   const everyItem=level.types.every(type=>Array.from({length:level.copies},(_,i)=>type+'-'+(i+1)).every(id=>saved.sorted.includes(id)));
+   return everyItem?saved.elapsedMs:null;
+ });
+ const elapsed=rangeElapsed();
+ if(!rangeKnown||rangePartial||!Number.isFinite(elapsed)||elapsed<0||previous.some(v=>v===null))return null;
+ return previous.reduce((total,ms)=>total+ms,0)+elapsed;
+}
 function showRangeResult(){
  const el=get('complete-time');
  if(!el)return '';
  const result=total!==items.length?'':!rangeKnown?'Temps non enregistré pour cette partie.':
-   (rangePartial?'Temps depuis la mise à jour : ':'Pièce rangée en ')+rangeLabel(rangeElapsed());
+   (rangePartial?'Temps depuis la mise à jour : ':grocery?'Temps à l’Épicerie : ':'Pièce rangée en ')+rangeLabel(rangeElapsed());
+ if(grocery){
+   const sum=total===items.length?finishedDemoTime():null;
+   get('demo-ending-total').textContent=sum===null?'Non disponible : étape non chronométrée.':rangeLabel(sum);
+   get('demo-ending-count').textContent=total.toLocaleString('fr-FR')+' / '+items.length.toLocaleString('fr-FR');
+ }
  el.hidden=!result;el.textContent=result;
  return result;
 }
@@ -1024,11 +1061,15 @@ function refreshLevel(){
    stageLink(next,'?niveau=7','Jouer à l’entrepôt',ready);stageLink(previous,'?niveau=5','Retour à l’épicerie',ready);
  }else if(grocery){
    updateRoomLabel();set('mission','Niveau 5 : 1 000 produits, 50 catégories et un chariot de 40 places à acheter.');
-   set('stage','Démo · Niveau 5');set('complete-score','1 000 / 1 000 · Démo terminée');
-   set('complete-title','Épicerie impeccable !');
+   set('stage','Démo · Niveau 5');set('complete-score','Atelier en ordre · Démo PC');
+   set('complete-title','Démo terminée !');
+   complete.setAttribute('data-demo-finale','');
    get('demo-feedback').hidden=false;
+   get('demo-ending-summary').hidden=false;
+   get('demo-finish-home').hidden=false;
+   complete.querySelector('[data-reset]').textContent='Rejouer l’Épicerie';
    const ready=false;
-   set('complete-note','Tu as terminé la démo gratuite ! Merci d’avoir joué. Ton temps est enregistré.');
+   set('complete-note','Du tutoriel à l’Épicerie, tout est à sa place. Merci d’avoir joué !');
    set('career-note','Cinq rayons, repérés par leur couleur. Le chariot de 40 places peut porter deux catégories entières.');
    get('magnet-panel').hidden=false;get('magnet-action').hidden=false;
    stageLink(link,ready?'?niveau=6':'?niveau=4',ready?'Magasin · 2 000 objets':'Retour à l’atelier mécanique');
@@ -1466,7 +1507,7 @@ function perform(obj=target){
      const timeResult=showRangeResult();
      if(timeResult)announce.textContent+=' '+timeResult+'.';
      if(document.pointerLockElement===canvas)document.exitPointerLock?.();
-     refreshLevel();complete.querySelector('button').focus();
+     refreshLevel();if(grocery)get('complete-title').focus({preventScroll:true});else complete.querySelector('button').focus();
    }
    updateHud();syncFirstGuide();return;
  }
